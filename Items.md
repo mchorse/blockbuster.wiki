@@ -1,0 +1,41 @@
+This section covers all items Blockbuster mod adds into the game. All this items are available in the Blockbuster creative tab. There are 5 items in total available in the mod.
+
+
+
+### Actor Configuration Device
+
+*Actor configuration device* has only one function. Its function is to allow users to manage some of the properties of an **actor**. Use this item on an **actor** to bring up an *actor configuration* GUI.
+
+With this GUI, you can change **actor's** custom model, model's skin and visibility. Keep in mind, when an **actor** is attached to **director block**, those properties should changed in **director block** GUI and not in *actor configuration* GUI (properties will be overwritten on the next **director block** playback). 
+
+### Actor Spawn Egg
+
+As any monster spawn eggs, actor spawn egg spawn a default **actor** with `steve` custom model and default test dummy skin.
+
+For more information, see section about **[actors](./Actors)**.
+
+### Director Block
+
+Director block is a special block which is responsible for organizing the actor crew.
+
+For more information, see section about **[director blocks](./Director-Block)**.
+
+### Playback Button
+
+*Playback button* is an item which is responsible for toggling playback of **director block** to which has been attached. It also starts **camera profile**, depending on its options.
+
+To attach a *playback button* to **director block**, you need to right click on **director block** while holding a *playback button*, a GUI will appear where you can set a camera mode for *playback button*.
+
+Currently supported camera modes:
+
+- `Do nothing` – only toggles playback of attached **director block**
+- `Plays camera` – plays currently loaded **camera** profile
+- `Load and play camera` – loads (if needed) and plays a **camera** profile specified in the "Profile filename" field above the "Camera mode" field
+
+You can use "tab completion" for "Profile filename" field.
+
+### Registering Device
+
+*Registering device* is an item which is responsible for attaching **actors** to attached **director block**. *Registering device* item texture is a reference to Futurama.
+
+To attach a **director block** to *registering device*, you simply use *registering item* on a **director block**. From then, you can use this item on **actors** to attach them to attached **director block**.
