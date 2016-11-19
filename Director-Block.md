@@ -23,7 +23,7 @@ Other than that, it's the same thing as using **commands**, but more convenient 
 
 ## Redstone outlets
 
-On the west and east sides of **director blocks**, there are two icons of *play* (:arrow_forward: white triangle) and *stop* (:white_large_square: white square). Both of those sides can power redstone contraptions. 
+On the west and east sides of **director blocks**, there are two icons of *play* (white triangle) and *stop* (white square). Both of those sides can power redstone contraptions. 
 
 When a **director block** is playing, the *play* side will send redstone signal on the *play* side of **director block**. When **director block** isn't playing, it will send redstone signal on the *stop* side of the **director block**.
 
