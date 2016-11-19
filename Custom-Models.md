@@ -1,4 +1,4 @@
-**Custom models** are JSON files (which have `json` file extension) from which  3D models are built in the game. Custom models can be used by **actors** and players (for morphing).
+**Custom models** are JSON files (which have `json` file extension) from which  3D models are built in the game. These JSON files, **custom models**, are basically describe how the model will look in the game. Custom models can be used by **actors** and players (for morphing).
 
 ## Custom model storage
 
@@ -7,7 +7,7 @@ Custom models can be stored in two places on the disk:
 - In Minecraft's `config` folder. Full path is `config/blockbuster/models`. These are called client models.
 - In world save's `blockbuster/models` folder. These are called server models.
 
-Both of those folders can contain **custom models**. 
+Both of those folders can contain **custom models** and they're should be created automatically after the first launch of Minecraft with Blockbuster mod installed. 
 
 ## Creating a custom model
 
@@ -33,13 +33,20 @@ Now I'll have a `racoon` model in my game, but wait... what about my `racoon`'s 
 - Create `skins` folder in your model's folder (for example, `config/blockbuster/models/racoon/skins` or world save's `blockbuster/models/racoon/skins`).
 - Put there your PNG image skins.
 
-This process assumes that you put your **custom model** already in the `config` or in the world save. Every skin you put there, will be available for that model only. If you'll have any issues with skin mapping, the problem is in the texture size (you should correct skin's image size to correspond with the **custom model**).
+This process assumes that you already put your **custom model** in the `config` or in the world save. Every skin you put there, will be available for that model only. If you'll have any issues with skin mapping, the problem is in the texture size (you should correct skin's image size to correspond with the **custom model**).
 
 ## Default custom models
 
 By default, Blockbuster comes with two default **custom models**, `steve` and `alex`. `steve` model looks exactly like Steve (no overlays, 64x32 skins), and `alex` is Alex's model (3px wide arms, overlay layer, 64x64 skins).
 
-By default, it would probably will be sufficient to use these two models for the most cases. To add a skin for those two models you just follow steps from above, except acquiring and putting a **custom model** into the model folder, and using `steve` or `alex` for model's folder name, for example `config/blockbuster/models/steve/skins` or `config/blockbuster/models/alex/skins`.
+By default, it would probably will be sufficient to use these two models for the most cases. 
+
+To add a skin for those two models you just follow steps from above, except acquiring and putting a **custom model** into the model folder, and using `steve` or `alex` for model's folder name. Path examples:
+
+- `config/blockbuster/models/steve/skins`
+- World save's `blockbuster/models/steve/skins`
+- `config/blockbuster/models/alex/skins`
+- World save's `blockbuster/models/alex/skins`
 
 ## Aftermath
 
