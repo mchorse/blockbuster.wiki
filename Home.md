@@ -19,3 +19,7 @@ This Wiki is written for Blockbuster `1.4`. Blockbuster mod is currently availab
 |[Director Block](./Director-Block)|Manager of managers, this section describes how to use director blocks to manage your actor crew and camera man.|
 |[Items](./Items)|Blockbuster mod items. All of them are listed in this section.|
 |[Player Recording](./Player-Recording)|Section about player recording. This section answers questions like: how to record, how to playback, how they're stored, and why do you need to care.|
+
+### For public server owners
+
+I do not recommend using this mod on public servers due to security reasons. Blockbuster mod just cannot be tweaked in such way to give perfect experience without limitations while also making server secure enough from DDoS.
