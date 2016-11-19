@@ -1,17 +1,17 @@
-Actor is an entity that you use to playback your actions. It is your mannequin. 
+**Actors** are mod entities that are used for playing back player recorded actions (**player recordings**). Their outer look can be customized using **custom models**, and they can be attached to **director block**.
 
-Actors, by default, look like crash test dummies, but you may change their 
-skin using the **actor configuration** item. First you'll have to put some skins 
-into the `minecraft/config/blockbuster/skins` folder, and then you can select a 
-skin from this folder using the GUI. In this GUI, you can also change other properties 
-such as name, recording file name, skin and invincibility. 
+For more information, see sections about **[player recording](./Player-Recording)**, **[custom models](./Custom-Models)** and **[director blocks](./Director-Block)**.
 
-To record an actor, you must attach it first to a *director block*, and simply
-right click it (the actor), and start performing some sick movements. When you'll be done,
-you need to stop the recording either by right clicking actor again or entering `/action stop`.
+## Ghost actors
 
-**For adventure maps makers**: you can put your skins into world's save folder
-`blockbuster/skins` to transfer the skins with the map, but they won't work on 
-dedicated servers (single-player only).
+In other sections of this Wiki, you've probably seen a term *ghost actors*. This section of the document is here to clarify who are *ghost actors*.
 
-**Limitations**: Blockbuster mod supports only 64x32 textured skins, for now.
+*Ghost actors* are actors which are being spawned only for a small span of time. They're spawned only for playback of given **player recording**, and then when playback is over, they're disappear.
+
+Example of a *ghost actor* is an actor that spawned with `/action play` **command** or an actor that spawned from **director block** which doesn't have attached actor (meaning a *ghost actor*).
+
+For more information, see sections about **[commands](./Commands)** and **[director block](./Director-Block)**.
+
+## Using actors
+
+Most of the workflow related to actors is described in the section about **[items](./Items)**.
