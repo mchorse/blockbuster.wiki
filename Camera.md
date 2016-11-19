@@ -1,4 +1,4 @@
-This section contains everything you need to know about the **camera**. 
+This page contains everything you need to know about the **camera**. 
 
 ## Definitions
 
@@ -25,4 +25,4 @@ There are several types of *camera fixtures* present in Blockbuster mod. To be e
 
 ## Managing camera profile and its fixtures
 
-Most of these management stuff is covered in section about **[commands](./Commands)**. However, there are also different **camera** key bindings may be found in the Minecraft's `Options -> Controls`.
+Most of these management stuff is covered in page about **[commands](./Commands)**. However, there are also different **camera** key bindings may be found in the Minecraft's `Options -> Controls`.

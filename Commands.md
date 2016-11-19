@@ -1,4 +1,4 @@
-This mod provides lots of **commands**. This section is a detailed documentation of these **commands**. All **commands** in this document are presented in alphabetical order. *Sub-commands* are presented in logical order.
+This mod provides lots of **commands**. This page is a detailed documentation of these **commands**. All **commands** in this document are presented in alphabetical order. *Sub-commands* are presented in logical order.
 
 ### Command Syntax Legend
 
@@ -14,7 +14,7 @@ This mod provides lots of **commands**. This section is a detailed documentation
 
 Action **command** is responsible for providing *sub-commands* for player recording. It has *sub-commands* for recording a **player recording**, playing back **player recording**, stopping recording, and managing **client-side** player recordings.
 
-For more information, see section about **[player recording](./Player-Recording)** and **[actors](./Actors)**.
+For more information, see page about **[player recording](./Player-Recording)** and **[actors](./Actors)**.
 
 ## Recording player recordings
 
@@ -66,7 +66,7 @@ If you `play` while **director block** is already played, **command** will infor
 
 Camera **command** is a **client-side** command allows you to manage **camera** profile and its **camera** fixtures. This **command** has a lot of *sub-commands* which are covered below.
 
-For more information, see section about **[camera](./Camera)**.
+For more information, see page about **[camera](./Camera)**.
 
 ## Starting and stopping camera profiles
 
@@ -296,7 +296,7 @@ You can use tab completion to cycle through `<model>` or `<skin>`. If command wo
 
 Player morphing is mostly used for aesthetic purposes and as a developing feature for my other mods. However, you can use it as you wish to use it. Even for role-plays or some other stuff.
 
-For more information, see section about **[custom models](./Custom-Models)**.
+For more information, see page about **[custom models](./Custom-Models)**.
 
 ## Side note regarding string arguments 
 

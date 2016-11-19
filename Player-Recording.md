@@ -49,4 +49,4 @@ To playback a **player recording** you can use:
 - `/action play` **command**.
 - Use an attached *playback button* to **director block**.
 
-For more information, see sections about **[actors](./Actors)**, **[commands](./Commands)** and **[items](./Items)**.
+For more information, see pages about **[actors](./Actors)**, **[commands](./Commands)** and **[items](./Items)**.

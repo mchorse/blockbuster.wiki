@@ -2,7 +2,7 @@
 
 That's why our *R&D* department have came out with such an wonderful invention as **director block** which keep tracks of attached **actors** and *ghost actors*, and has outlets for redstone on such event as **director block** starts or stops playing.
 
-For more information, see sections about **[actors](./Actors)**, **[commands](./Commands)** and **[items](./Items)**.
+For more information, see pages about **[actors](./Actors)**, **[commands](./Commands)** and **[items](./Items)**.
 
 ## Managing director block cast
 

@@ -41,4 +41,4 @@ By default, it would probably will be sufficient to use these two models for the
 
 ### Aftermath
 
-For more information, see section about [actors](./Actors).
+For more information, see page about [actors](./Actors).

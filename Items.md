@@ -1,4 +1,4 @@
-This section covers all items Blockbuster mod adds into the game. All this items are available in the Blockbuster creative tab. There are 5 items in total available in the mod.
+This page covers all items Blockbuster mod adds into the game. All this items are available in the Blockbuster creative tab. There are 5 items in total available in the mod.
 
 
 
@@ -12,13 +12,13 @@ With this GUI, you can change **actor's** custom model, model's skin and visibil
 
 As any monster spawn eggs, actor spawn egg spawn a default **actor** with `steve` custom model and default test dummy skin.
 
-For more information, see section about **[actors](./Actors)**.
+For more information, see page about **[actors](./Actors)**.
 
 ### Director Block
 
 Director block is a special block which is responsible for organizing the actor crew.
 
-For more information, see section about **[director blocks](./Director-Block)**.
+For more information, see page about **[director blocks](./Director-Block)**.
 
 ### Playback Button
 
