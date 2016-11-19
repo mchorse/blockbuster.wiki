@@ -4,11 +4,11 @@ For more information, see pages about **[player recording](./Player-Recording)**
 
 ## Ghost actors
 
-In other pages of this Wiki, you've probably seen a term *ghost actors*. This section of this page is here to clarify who are *ghost actors*.
+In other pages of this Wiki, you've probably seen a term *ghost actors*. This section of this page is here to clarify who are the *ghost actors*.
 
-*Ghost actors* are actors which are being spawned only for a small span of time. They're spawned only for playback of given **player recording**, and then when playback is over, they're disappear.
+*Ghost actors* are the actors which are being spawned only for a small span of time. They're only spawned for playback of given **player recording**, and then when playback is over, they're disappear.
 
-Example of a *ghost actor* is an actor that spawned with `/action play` **command** or an actor that spawned from **director block** which doesn't have attached actor (meaning a *ghost actor*).
+Example of a *ghost actor* is an actor that was spawned with `/action play` **command** or an actor that was spawned from **director block** *replay* with detached actor (meaning a *ghost actor*).
 
 For more information, see pages about **[commands](./Commands)** and **[director block](./Director-Block)**.
 
