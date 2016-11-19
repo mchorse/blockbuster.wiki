@@ -1,29 +1,52 @@
-The player's actions can be recorded via the `/action record` command or by 
-interacting (right clicking the) with actors.
+**Player recording** is the most important feature, *I tell ya*. It's the fundamental for you machinimas as breathing in real life (probably). 
 
-The following actions are supported by this mod:
+**Player recording** is a file saved in the world save in folder `blockbuster/records` which contains information about player and his actions which can be played back. The extension of a **player recording** is a generic `*.dat` file extension, however, format of the **player recording** files is NBT (the format written by Notch, and used heavily by Minecraft for storing data on the disk). That means that you can browse the content of those files with app such as NBTExplorer.
 
-* Basic walking, jumping, looking, sprinting, swinging with left hand, and
-  sneaking
-* Interacting with blocks (opening doors/gates, pushing buttons, toggling
-  levers). Blocks like furnaces, chests and crafting table **aren't supported**!
-* Placing and breaking blocks
-* Holding items in both arms
-* Equipping armor
-* Send (formatted messages) in chat (use `[` instead of `§` for formatting)
-* Mounting entities
-* Shooting arrows
-* Flying the elytra
+Older versions of Blockbuster mod, stored their **player recordings** in binary format which isn't flexible and will likely cause incompatibilities between versions even with in a tiny change in the format.
 
-Recorded actions are stored in the `blockbuster/records` folder in world's save
-folder.
+## Data storage
 
-Recorded player actions can be played either by `action play` command or by using 
-*playback button* when an actor entity is tied to director block.
+**Player recording** records following player properties for every *frame*:
 
-See Commands section for more reference about the commands.
+- Player's position (`X`, `Y`, `Z`) in the world.
+- Player's motion (`MX`, `MY`, `MZ`), basically acceleration, used for elytra mostly.
+- Player's rotation (`RX` yaw, `RY` pitch, `RZ` yaw head).
+- Mount's rotation (`MRX` yaw, `MRY` pitch).
+- Player's fall distance (`Fall`).
 
-**Side note**: this mod records only player's actions, not his visual look, so
-recording yourself with morphing mods, or mods that modify your player model
-won't affect the playbacked actors (actors will not look like a chicken or will
-not have hat or cape). Only armor would be visible.
+There are also some boolean flags that stored in the **player recording** for every *frame*:
+
+- Is player is in air (`Airborne`).
+- Is player flying elytra (`Elytra`).
+- Is player is on the ground (`Ground`).
+- Is player sneaking (`Sneaking`).
+- Is player sprinting (`Sprinting`).
+
+**Player recording** also supports some of the *actions* that can be done by player, but not all of them (so you're limited to doing following actions in your machinimas):
+
+- Chat message – output some message in the chat.
+- Breaking block – breaks block (like in creative).
+- Drop an item action – drops an item. Happens when player presses `Q` key.
+- Equip action – equips an item on a character (armor slots and hand slots).
+- Interact block action – interacts with a block (push a button, flip the lever, etc.).
+- Morph action – morphs into `<model>` and `<skin>`. Happens when player uses `/morph` **command** during recording.
+- Mounting action – mounts an entity.
+- Place block action – places a block in the world.
+- Shoot arrow action – shoots an arrow.
+- Swipe action – happens when player places a block, breaks a block, attacks or just left clicks.
+
+For every **player recording** *frame*, it also stores an *action*, if there any. Other wise, no thing is being stored.
+
+## Playing and recording player recordings
+
+To record a **player recording** you can use:
+
+- `/action record` **command**.
+- Interact with attached **actor** to **director block** while holding no items.
+
+To playback a **player recording** you can use:
+
+- `/action play` **command**.
+- Use an attached *playback button* to **director block**.
+
+For more information, see sections about **[actors](./Actors)**, **[commands](./Commands)** and **[items](./Items)**.
