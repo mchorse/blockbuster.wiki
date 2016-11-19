@@ -1,20 +1,20 @@
-**Custom models** are some JSON files (which have `json` file extension) which build a 3D model in the game that can be used by **actors** and player for morphing. 
+**Custom models** are JSON files (which have `json` file extension) from which  3D models are built in the game. Custom models can be used by **actors** and players (for morphing).
 
-### Custom Model Storage
+## Custom model storage
 
-They can be stored in two places:
+Custom models can be stored in two places on the disk:
 
 - In Minecraft's `config` folder. Full path is `config/blockbuster/models`. These are called client models.
 - In world save's `blockbuster/models` folder. These are called server models.
 
 Both of those folders can contain **custom models**. 
 
-### Creating a Custom Model
+## Creating a custom model
 
-To create a **custom model**, you can use this [web app](https://mchorse.github.io/mcme/). To add a **custom model** into the game, you have to complete following steps:
+To create a **custom model**, you can use this [web app](https://mchorse.github.io/mcme/). To add a **custom model** into the game, plese follow these simple steps:
 
 - Create or download (basically acquire) a **custom model** in JSON format.
-- Create a folder in one of desired locations above (for single player, you should preferably use Minecraft's `config` folder, for adventure maps world's save) with the name of your **custom model** (choose a name with no spaces, and preferably lowercased).
+- Create a folder in one of desired locations above (for single player, you should preferably use Minecraft's `config` folder, for adventure maps, world save `blockbuster/models`) with the name of your **custom model** (choose a name with no spaces, and preferably lowercased).
 - Put this JSON file into created folder and rename it to `model.json`.
 - If you're in the game, exit the world, and enter this world again.
 
@@ -24,21 +24,23 @@ For example, if I created a **custom model** named "Racoon," I would:
 - Created folder named `racoon`.
 - Put my JSON model there and rename it to `model.json`.
 
-### Custom Model Skins
+Now I'll have a `racoon` model in my game, but wait... what about my `racoon`'s skin?
 
-**Custom models** may also have skins. By default, if no skin specified for actor, it will use default test crash dummy texture mapped to your custom model. To add a skin for a model, you have to:
+## Custom model skins
 
-- Create `skins` folder in your model's folder (for example, `config/blockbuster/models/racoon/skins`).
+**Custom models** may also have *skins*. By default, if no skin is specified for an **actor**, it will use default test crash dummy texture mapped to your **custom model**. To add a *skin* for a model, you have to:
+
+- Create `skins` folder in your model's folder (for example, `config/blockbuster/models/racoon/skins` or world save's `blockbuster/models/racoon/skins`).
 - Put there your PNG image skins.
 
 This process assumes that you put your **custom model** already in the `config` or in the world save. Every skin you put there, will be available for that model only. If you'll have any issues with skin mapping, the problem is in the texture size (you should correct skin's image size to correspond with the **custom model**).
 
-### Default Custom Models
+## Default custom models
 
-By default, Blockbuster comes with two default **custom models**, `steve` and `alex`. `steve`  model looks exactly like Steve (with no overlays, 64x32 skins), and `alex` is Alex's model (3px wide arms, overlay layer, 64x64 skins).
+By default, Blockbuster comes with two default **custom models**, `steve` and `alex`. `steve` model looks exactly like Steve (no overlays, 64x32 skins), and `alex` is Alex's model (3px wide arms, overlay layer, 64x64 skins).
 
-By default, it would probably will be sufficient to use these two models for the most cases. So, to add a skin for those two models you just follow steps from above, except acquiring and putting a **custom model** into the model folder.
+By default, it would probably will be sufficient to use these two models for the most cases. To add a skin for those two models you just follow steps from above, except acquiring and putting a **custom model** into the model folder, and using `steve` or `alex` for model's folder name, for example `config/blockbuster/models/steve/skins` or `config/blockbuster/models/alex/skins`.
 
-### Aftermath
+## Aftermath
 
 For more information, see page about [actors](./Actors).
