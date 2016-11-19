@@ -11,7 +11,7 @@ This Wiki is written for Blockbuster `1.4`. Blockbuster mod is currently availab
 |Section|Description|
 |-------|-----------|
 |[Actors](./Actors)|Everything you need to know about actors. Starting out with how to spawn them, attach them to director block, and playback them.|
-|[Camera](./Camera)|Technical manual about how to setup camera for your scene. **No** expert opinions, advices or guides about how to setup cameras to create cinematic effect can be found here. *#DontAskQuentin*|
+|[Camera](./Camera)|Technical manual about how to setup camera for your scenes. **No** expert opinions, advices or guides about how to setup cameras to create cinematic effect can be found here. *#DontAskQuentin*|
 |[Commands](./Commands)|Documentation for Blockbuster mod commands can be found in this page.|
 |[Custom Models](./Custom-Models)|Want to make your actor feel unique, eh? Hop on the train of Blockbuster's custom models!|
 |[Director Block](./Director-Block)|Are you ready to rumble?... Manager of managers, director of directors, this page describes how to use director blocks to manage your actor crew and a camera man.|
@@ -24,6 +24,6 @@ This Wiki can contain some off topic sentences, so if you just want to get into 
 
 ### For public server owners
 
-I do not recommend using this mod on public servers due to security reasons. Blockbuster mod just cannot be tweaked in such way to give perfect experience without limitations while also making server secure enough from DDoS.
+I do not recommend using this mod on public servers due to security reasons. Blockbuster mod just cannot be tweaked in such way to give perfect experience without limitations while also making server secure enough from DDoS. <!-- Some dick will ruin experience for the whole server eventually. -->
 
 Therefore this mod is only suitable for private and LAN servers, and single player worlds.
