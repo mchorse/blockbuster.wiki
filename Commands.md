@@ -1,45 +1,80 @@
-This mod provides following commands, this section is detailed documentation 
-of these commands.
+This mod provides lots of **commands**. This section is a detailed documentation of these **commands**. All **commands** in this document are presented in alphabetical order. *Sub-commands* are presented in logical order.
+
+### Command Syntax Legend
+
+|Symbol|Description|
+|------|-----------|
+|Wrappped in `<` and `>`|Required command argument.|
+|Wrapped in `[` and `]`|Optional command argument.|
+|`|` in the argument|Or (for example, `<a|b>` is type in `a` or `b`).|
+|`...` on the end of argument|Multiple values, semantics are usually described further.|
+
 
 # Action command
 
-Action command records player's actions to given file, or playbacks recorded 
-player's actions from file with optionally specified name tag, skin name and 
-invulnerability flag. General command's syntax:
+Action **command** is responsible for providing *sub-commands* for player recording. It has *sub-commands* for recording a **player recording**, playing back **player recording**, stopping recording, and managing **client-side** player recordings.
 
-	/action <play|stop> <record_name>
+For more information, see section about **[player recording](./Player-Recording)** and **[actors](./Actors)**.
 
-Alternative command's syntax for `/action play`:
+## Recording player recordings
 
-	/action play <record_name> [custom_name] [skin_name] [is_invulnerable] 
+To record a player recording or stop recording, you would use following syntax of action **command**:
 
-`[is_invulnerable]` is a flag, it's either 1 (for) or 0.
+    /action record <filename> [x] [y] [z]
+
+This will start recording player recording with name `<filename>`. You can also specify optionally `[x]`, `[y]` and `[z]` coordinates of director block to make it playback all actors except the one that has same `<filename>`. This is helpful if you want to be synchronize player recording with other actors from the same director block. Specified `<filename>` in director block will not be played.
+
+When you'll want to stop recording, you can either input the same command again, or use following *sub-command* of action **command**:
+
+    /action stop
+
+## Playing back player recording
+
+To playback already saved player recording, you would use following syntax of action **command**:
+
+    /action play <filename> [name_tag] [model] [skin] [invincibility]
+
+This will play a player recording with a *ghost actor*. If only `<filename>` specified, it will playback player recording with dummy actor. Otherwise it will play an actor with given `[name_tag]` name, **custom model** `[model`], `[skin`] and with `[invincibility]`. 
+
+All of those arguments are strings, except `[invincibility]` flag. `[invincibility]` can be either `0`, `false` or `1`, `true`. By default it's `false`.
+
+## Managing client loaded player recordings
+
+Due to how **player recording** works, Blockbuster mod also provides some **commands** for managing **player recordings** in case if something unexpected may happen. To force unloading or reloading of **player recordings**.
+
+You can request **player recording** from the server using this *sub-command* syntax:
+
+    /action request <filename>
+
+This will request a **player recording** from the server to be delivered on the client and saved for storage.
+
+You can also clear loaded **player recordings** on the client. Simply invoke this *sub-command*:
+
+    /action clear
 
 # Director command
 
-Director command plays or stops director (or director map block) at specified 
-position. Command's syntax:
+Director **command** plays, stops or toggles **director block** at specified position. use following **command** syntax:
 
-    /director <play|stop> <x> <y> <z>
+    /director <play|toggle|stop> <x> <y> <z>
+
+The feedback message will be provided for every of these actions. If **command**, wouldn't be able to find a director block, it will inform you that there's no **director block** at given coordinates.
+
+If you `play` while **director block** is already played, **command** will inform you that it's already played. If you `stop` **director block** which isn't playing, **command** will inform you that the **director block** isn't playing.
 
 # Camera command
 
-**Attention**: camera command is a client-side command. Don't use it in command 
-blocks.
+Camera **command** is a **client-side** command allows you to manage **camera** profile and its **camera** fixtures. This **command** has a lot of *sub-commands* which are covered below.
 
-Camera command allows you to manage camera profile and its camera fixtures. 
-This command has a lot of sub-commands which are covered below.
+For more information, see section about **[camera](./Camera)**.
 
 ## Starting and stopping camera profiles
 
-Camera command gives you ability to start or stop camera's playback (based on 
-camera's profile fixtures). General syntax for starting and stopping camera 
+Camera **command** gives you ability to start or stop **camera's** playback (based on 
+**camera's** profile fixtures). General syntax for starting and stopping camera 
 profile:
 
 	/camera <start|stop>
-
-Alternatively you can use the default key bindings `Z` (for starting the camera) 
-and `X` (for stopping the camera).
 
 ## Saving and loading camera profiles
 
@@ -72,7 +107,9 @@ remove all fixtures, use following syntax of camera command:
 
 	/camera clear
 
-## Creating a camera profile
+This will, however, won't change the filename of current **camera** profile. See `/camera new` *sub-command*.
+
+## Creating a new camera profile
 
 If you want not only clear the camera profile, but also rename it (see `/camera save` 
 command above), you can use following syntax of camera command to clear and rename (i.e. 
@@ -80,7 +117,41 @@ create new camera profile):
 
     /camera new <filename>
 
-This will create new camera profile with no fixtures, and different filename.
+This will create new camera profile with no fixtures and with different `<filename>`.
+
+## Camera visual settings
+
+Camera command also provides few commands for managing visual properties of the cameras like *Field-Of-View* (FOV) and camera *roll*.
+
+### Setting or getting FOV
+
+To set camera FOV, you use this syntax of camera **command**:
+
+    /camera fov <fov_angle>
+
+Where's `<fov_angle>` is a floating point number. This number can be any number, however, I advice you to stay in the range between `10` and `170` degrees. This **command** is similar to FOV slider in Minecraft's settings.
+
+To get the value of your FOV, you would simply type in this **command**:
+
+    /camera fov
+
+### Setting or getting camera roll
+
+Camera roll is rotation of the **camera** across Z-axis. Basically the same thing, as if you would roll on the floor. To set camera roll you would use this syntax of camera **command**:
+
+    /camera roll <angle>
+
+Positive `<angle>` will roll your angle clockwise. Negative `<angle>` is rolling counter-clockwise. `180.0` degree either way will flip your camera vertically.
+
+To get the value of your camera roll, you would simply type in this **command**:
+
+    /camera roll
+
+### Reseting camera visuals
+
+To reset camera FOV and roll to default values (which are `70.0` and `0.0` for FOV and roll respectively), you simply input this **command** into the command line:
+
+    /camera default
 
 ## Camera fixture management
 
@@ -93,10 +164,9 @@ Command's syntax for adding camera fixtures:
 
 	/camera add <idle|path|look|follow|circular> <duration> [values...]
 
-The first argument is the type of fixture you want to add, and second one is the 
-duration of camera fixture that you adding, and sets the values of camera fixture. 
-For every type of fixture, there's different requirements for `[values...]` argument,  
-but they're optional since all of these `[values...]` have default values. 
+The first argument is the type of fixture you want to add, and second one is the duration of camera fixture that you adding, and sets the values of camera fixture. 
+
+For every type of fixture, there's different requirements for `[values...]` argument, but they're optional since all of these `[values...]` have default values. 
 
 See "Editing camera fixtures" section for more information about these `[values...]`. 
 
@@ -111,14 +181,12 @@ commands have its own properties, like position. When you add or edit fixtures,
 fixtures have two input sources which they can use to extract required information: 
 `[values...]` and player himself.
 
-Only `circular` command actually uses `[values...]`, other fixtures use only 
-the player as input source.
+Only `circular` and `path` fixtures with edit **command** actually uses `[values...]`, other fixtures use only the player's properties as an input source.
 
 So there's the list of possible `[values...]` for fixture types:
 
-* Circular fixture – `/camera edit <index> <distance> <circles>`, `<distance>` 
-  means how many blocks away to offset the circular motion from center point, 
-  and `<circles>` means for how many degrees to spin around the center point.
+* Circular fixture – `/camera edit <index> <distance> <circles>`, `<distance>` means how many blocks away to offset the circular motion from center point, and `<circles>` means for how many degrees to spin around the center point.
+* Path fixture – `/camera edit <index> <point_index>`, where `<point_index>` is index of a point which you want to edit. Editing of a point involves player's position, rotation, **camera** *roll* and FOV.
 
 ### Removing camera fixtures
 
@@ -191,8 +259,47 @@ middle of the path or circular fixture, you can type this command:
 
 	/camera goto 0 0.5
 
+# Model command
+
+Model command is a **client-side** command which allows you to request models from the server, for example you added a model during the game and would like to load it now, or export an in-game mob model to JSON.
+
+## Requesting models
+
+To request models from the server, you simply type in the **command** line:
+
+    /model request
+
+There are no arguments for this **command**. When the models from the server has arrived on the client, **command** will inform how much models and skins have been downloaded from the server.
+
+## Exporting models
+
+To export a model from the game, you use following syntax of model **command**:
+
+    /model export <mob_type>
+
+You can cycle through available options for `<mob_type>` using "tab completion."
+
+If the model was successfully exported, it will leave a message with the link to the exported **custom model** on your disk. Otherwise it may fail due to:
+
+- Not a living mob type.
+- IO error (not enough space, no permission to save file to the disk, etc.).
+
+**Note**: this command isn't perfect and only suitable for exporting the general shape of the in-game model. You will likely want to edit the model in [model editor](https://mchorse.github.io/mcme/) to achieve desired result for your model.
+
+# Morph command
+
+Morph command is a **client-side** command which allows you to morph into different **custom models**. Use following **command** syntax:
+
+    /morph <model> <skin>
+
+You can use tab completion to cycle through `<model>` or `<skin>`. If command won't find requested model, it will inform you that such `<model>` doesn't exist.
+
+Player morphing is mostly used for aesthetic purposes and as a developing feature for my other mods. However, you can use it as you wish to use it. Even for role-plays or some other stuff.
+
+For more information, see section about **[custom models](./Custom-Models)**.
+
 ## Side note regarding string arguments 
 
-All arguments (file name, actor's custom tag name, and actor's skin) can't
-have spaces. That's due to the fact how minecraft's command handler parses
-arguments.
+All string arguments (`<filename>`, `<model>`, `<skin>`, etc.) can't have spaces! 
+
+That's due to the fact how Minecraft's command handler parses arguments, so make sure that you name your `<model>`, `<skin>` or `<filename>` (whether it be **camera** profile or **player recording**) without spaces.
