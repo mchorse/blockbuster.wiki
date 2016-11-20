@@ -11,7 +11,9 @@ This page contains everything you need to know about the **camera**.
 
 **Camera profile** is a list of *camera fixtures*. They're saved on the server in world's `blockbuster/cameras` folder, and they can be loaded on the client.
 
-**Camera fixture** is a building block in *camera profile* that defines how camera moves, where it looks and which camera *roll* and FOV it has. Basically, it defines behavior and properties of the **camera**.
+**Camera fixture** is a building block in *camera profile* that defines how camera moves, where it looks and which camera *roll* and FOV it has. Basically, it defines behavior and properties of the **camera**. 
+
+All of the *camera fixtures* have duration. Duration is measured in tick units. There are `20` ticks in one second. Ticks are also synchronized with **actors** frames (making it easy to set *camera fixture* duration to be in-sync with **actors**).
 
 ## Camera fixtures
 
@@ -26,3 +28,11 @@ There are several types of *camera fixtures* present in Blockbuster mod. To be e
 ## Managing camera profile and its fixtures
 
 Most of these management stuff is covered in page about **[commands](./Commands)**. However, there are also different **camera** key bindings may be found in the Minecraft's `Options -> Controls`.
+
+## Camera markers
+
+**Camera marker** is a handy feature that helps you synchronize *camera fixture's* duration with **player recordings**. 
+
+To use this feature, you need to start recording a **player recording** and press `Camera marker` key (which `V` by default). This will record how much ticks has passed since beginning and how much passed since the last *camera marker*. 
+
+After pressing this key, you'll also see a message in the chat with information about recorded ticks.
