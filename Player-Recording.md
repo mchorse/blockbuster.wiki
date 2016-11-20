@@ -1,15 +1,15 @@
-**Player recording** is the most important feature, *I tell ya*. It's the fundamental for you machinimas as breathing in real life (probably). 
+**Player recording** is the most important feature, *I tell ya*. It's as fundamental for you machinimas as breathing in real life (probably). 
 
-**Player recording** is a file saved in the world save in folder `blockbuster/records` which contains information about player and his actions which can be played back. The extension of a **player recording** is a generic `*.dat` file extension, however, format of the **player recording** files is NBT (the format written by Notch, and used heavily by Minecraft for storing data on the disk). That means that you can browse the content of those files with app such as NBTExplorer.
+**Player recording** is a file saved in the world save's folder `blockbuster/records` which contains information about player and his actions which can be played back. The extension of a **player recording** is a generic `*.dat` file extension, however, format of the **player recording** files is NBT (the format written by Notch, and used heavily by Minecraft for storing data on the disk). That means that you can browse the content of those files with app such as NBTExplorer.
 
 Older versions of Blockbuster mod, stored their **player recordings** in binary format which isn't flexible and will likely cause incompatibilities between versions even with in a tiny change in the format.
 
 ## Data storage
 
-**Player recording** records following player properties for every *frame*:
+Blockbuster mod records following player properties for every *frame*:
 
 - Player's position (`X`, `Y`, `Z`) in the world.
-- Player's motion (`MX`, `MY`, `MZ`), basically acceleration, used for elytra mostly.
+- Player's motion (`MX`, `MY`, `MZ`), basically acceleration, used for elytra calculations mostly.
 - Player's rotation (`RX` yaw, `RY` pitch, `RZ` yaw head).
 - Mount's rotation (`MRX` yaw, `MRY` pitch).
 - Player's fall distance (`Fall`).
@@ -35,7 +35,7 @@ There are also some boolean flags that stored in the **player recording** for ev
 - Shoot arrow action – shoots an arrow.
 - Swipe action – happens when player places a block, breaks a block, attacks or just left clicks.
 
-For every **player recording** *frame*, it also stores an *action*, if there any. Other wise, no thing is being stored.
+For every **player recording** *frame*, it also stores an *action*, if there any. Otherwise, nothing is being stored.
 
 ## Playing and recording player recordings
 
