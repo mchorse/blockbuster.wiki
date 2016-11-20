@@ -1,5 +1,7 @@
 **Actors** are mod entities that are used for playing back player recorded actions (**player recordings**). Their outer look can be customized using **custom models**, and they can be attached to **director block**.
 
+Default **actor's** model is `steve`, and default **actor's** skin is test crash dummy. 
+
 For more information, see pages about **[player recording](./Player-Recording)**, **[custom models](./Custom-Models)** and **[director blocks](./Director-Block)**.
 
 ## Ghost actors
