@@ -4,7 +4,7 @@ Welcome to Blockbuster mod Wiki!
 
 From `README.md`. 
 
-This Wiki is written for Blockbuster `1.4`. Blockbuster mod is currently available for Minecraft `1.10.2` and `1.9.4`. All you need to know about Blockbuster mod is described in this Wiki. If something is missing, blame ~~Paril~~ my laziness.
+This Wiki is written for Blockbuster `1.4` (which is compatible with `1.4.1`). Blockbuster mod is currently available for Minecraft `1.10.2` and `1.9.4`. All you need to know about Blockbuster mod is described in this Wiki. If something is missing, blame ~~Paril~~ my laziness.
 
 ### Content table
 
