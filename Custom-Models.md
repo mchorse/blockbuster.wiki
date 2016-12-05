@@ -46,7 +46,7 @@ By default, it would probably will be sufficient to use these two models for the
 - `config/blockbuster/models/steve/skins`
 - `config/blockbuster/models/alex/skins`
 
-If you would like to publish these skins with the world save, you'll need to follow the instruction from above, except skip the part of acquiring a custom model, and with those paths:
+If you would like to publish these skins with the world save, you'll need to follow the instruction from above, except skip the part of acquiring a custom model, and with those paths in a world save:
 
 - `blockbuster/models/alex/skins`
 - `blockbuster/models/steve/skins`
