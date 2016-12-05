@@ -35,18 +35,21 @@ Now I'll have a `racoon` model in my game, but wait... what about my `racoon`'s 
 
 This process assumes that you already put your **custom model** in the `config` or in the world save. Every skin you put there, will be available for that model only. If you'll have any issues with skin mapping, the problem is in the texture size (you should correct skin's image size to correspond with the **custom model**).
 
+Blockbuster mod, by default, will create skins folders for default models `alex` and `steve`.
+
 ## Default custom models
 
 By default, Blockbuster comes with two default **custom models**, `steve` and `alex`. `steve` model looks exactly like Steve (no overlays, 64x32 skins), and `alex` is Alex's model (3px wide arms, overlay layer, 64x64 skins).
 
-By default, it would probably will be sufficient to use these two models for the most cases. 
-
-To add a skin for those two models you just follow steps from above, except acquiring and putting a **custom model** into the model folder, and using `steve` or `alex` for model's folder name. Path examples:
+By default, it would probably will be sufficient to use these two models for the most cases. To add a skin for those two models you just add your skins to these paths:
 
 - `config/blockbuster/models/steve/skins`
-- World save's `blockbuster/models/steve/skins`
 - `config/blockbuster/models/alex/skins`
-- World save's `blockbuster/models/alex/skins`
+
+If you would like to publish these skins with the world save, you'll need to follow the instruction from above, except skip the part of acquiring a custom model, and with those paths:
+
+- `blockbuster/models/alex/skins`
+- `blockbuster/models/steve/skins`
 
 ## Aftermath
 
