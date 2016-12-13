@@ -13,6 +13,7 @@ Blockbuster mod records following player properties for every *frame*:
 - Player's rotation (`RX` yaw, `RY` pitch, `RZ` yaw head).
 - Mount's rotation (`MRX` yaw, `MRY` pitch).
 - Player's fall distance (`Fall`).
+- Player's active hand (`Hands`).
 
 There are also some boolean flags that stored in the **player recording** for every *frame*:
 
