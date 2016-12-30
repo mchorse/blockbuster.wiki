@@ -34,6 +34,8 @@ Currently supported camera modes:
 
 You can use "tab completion" for `Profile filename` field.
 
+When you use (right click) *playback button*, it will start director block playback and, depending on the camera options, bound camera profile. If you sneak while using *playback button*, it will **teleport you** on attached director block (very handy feature if you have multiple director blocks pretty far apart).
+
 ### Registering Device
 
 *Registering device* is an item which is responsible for attaching **actors** to attached **director block**. *Registering device* item texture is a reference to Futurama's career chip tool.
