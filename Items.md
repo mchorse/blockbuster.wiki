@@ -34,7 +34,7 @@ Currently supported camera modes:
 
 You can use "tab completion" for `Profile filename` field.
 
-When you use (right click) *playback button*, it will start director block playback and, depending on the camera options, bound camera profile. If you sneak while using *playback button*, it will **teleport you** on attached director block (very handy feature if you have multiple director blocks pretty far apart).
+When you use (right click) *playback button*, it will start director block's playback and, depending on the camera options, bound camera profile playback. If you sneak while using *playback button*, it will **teleport you** on attached director block (very handy feature if you have multiple director blocks pretty far apart).
 
 ### Registering Device
 
