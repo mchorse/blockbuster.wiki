@@ -10,6 +10,7 @@ This Wiki is written for Blockbuster `1.4` (which is compatible with `1.4.1`). B
 
 |Section|Description|
 |-------|-----------|
+|[FAQ](./FAQ)|**Must read**. Solutions to some problems when starting out with Blockbuster mod are here.|
 |[Actors](./Actors)|Everything you need to know about actors. Starting out with how to spawn them, attach them to director block, and playback them.|
 |[Camera](./Camera)|Technical manual about how to setup camera for your scenes. **No** expert opinions, advices or guides about how to setup cameras to create cinematic effect can be found here. *#DontAskQuentin*|
 |[Commands](./Commands)|Documentation for Blockbuster mod commands can be found in this page.|
