@@ -55,24 +55,6 @@ You can also clear loaded **player recordings** on the client. Simply invoke thi
 
     /action clear
 
-# Director command
-
-Director **command** starts, stops or toggles **director block** playback at specified coordinates. use following **command** syntax:
-
-    /director <play|toggle|stop> <x> <y> <z>
-
-The feedback message will be provided for every of these actions. If **command**, wouldn't be able to find a **director block**, it will inform you that there's no **director block** at given coordinates.
-
-If you `play` while **director block** is already played, **command** will inform you that it's already played. If you `stop` **director block** which isn't playing, **command** will inform you that the **director block** isn't playing.
-
-## Director spawn
-
-There's also another syntax of `/director` **command** for spawning actors at specified tick:
-
-    /director spawn <x> <y> <z> <tick>
-
-This syntax of command will spawn **actors** in *pause mode* (they will stay idle, even in air) on specified `<tick>`. This command is helpful for positioning cameras.
-
 # Camera command
 
 Camera **command** is a **client-side** command allows you to manage **camera** profile and its *camera fixtures*. This **command** has a lot of *sub-commands* which are covered below.
@@ -299,6 +281,24 @@ Sometimes you may want to teleport to a *camera fixture*. This might be necessar
 
 This *sub-command* will also apply *camera fixture's* FOV and *roll*.
 
+# Director command
+
+Director **command** starts, stops or toggles **director block** playback at specified coordinates. use following **command** syntax:
+
+    /director <play|toggle|stop> <x> <y> <z>
+
+The feedback message will be provided for every of these actions. If **command**, wouldn't be able to find a **director block**, it will inform you that there's no **director block** at given coordinates.
+
+If you `play` while **director block** is already played, **command** will inform you that it's already played. If you `stop` **director block** which isn't playing, **command** will inform you that the **director block** isn't playing.
+
+## Director spawn
+
+There's also another syntax of `/director` **command** for spawning actors at specified tick:
+
+    /director spawn <x> <y> <z> <tick>
+
+This syntax of command will spawn **actors** in *pause mode* (they will stay idle, even in air) on specified `<tick>`. This command is helpful for positioning cameras.
+
 # Model command
 
 Model command is a **client-side** command which allows you to request models from the server, for example you added a model during the game and would like to load it now, or export an in-game mob model to JSON.
@@ -325,6 +325,54 @@ If the model was successfully exported, it will leave a message with the link to
 - IO error (not enough space, no permission to save file to the disk, etc.).
 
 **Note**: this command isn't perfect and only suitable for exporting the general shape of the in-game model of simple mobs. You will likely want to edit the model in [model editor](https://mchorse.github.io/mcme/) to achieve desired result for your model.
+
+## Record command
+
+In `1.4.7`, a new **command** was added to Blockbuster. This **command** is responsible providing sub-commands for working with **player recording** actions. It can be used for retreiving information about **player recording** or individual actions, searching for actions, and modifying them.
+
+For more information, see **[player recording](./Player-Recording)** page.
+
+### Get information about player recording
+
+With `/record info` sub-command, you can get information about player recording. Use following syntax of the command:
+
+    /record info <filename>
+
+This command will output some properties of **player recording** such as version of format, delay betweeen frames, how many frames it contains, and few more.
+
+### Get information about an action
+
+With `/record get` sub-command, you can get the type and data of action. Use following syntax of the command:
+
+    /record get <filename> <tick>
+
+This command will output the type of action and its data tag at tick `<tick>` in **player recording** named `<filename>`. This command will inform you if there's no action at `<tick>`, no available **player recording** named `<filename>` or the `<tick>` argument is out of bounds.
+
+### Search for actions of specific type
+
+With `/record search` sub-command, you can find actions for given type. Use following syntax of this sub-command:
+
+    /record search <filename> <action_type> [limit] [output_tags]
+
+This command will output ticks at which action with type `<action_type>` was found. You can also limit amount of entries to be output by specifying `[limit]` (-1 for unlimited) and whether you also want to see content of this action by specifying `[output_tags]` boolean (`1`, `true` or `0`, `false`) argument.
+
+You can use *tab completion* for `<action_type>` argument.
+
+### Modifying actions
+
+And finally, with `/record set` sub-command, you're able to modify (add, replace, remove) any action within **player recording**. Use following syntax of the **command**:
+
+    /record set <filename> <tick> <action_type> [data_tag]
+
+This command will either add, replace or remove an action at `<tick`> in **player recording** named `<filename>` with `<action_type>` with optional `[data_tag]`.
+
+To remove an action, use `none` for the `<action_type>` argument.
+
+    /record set notch 0 none
+
+Some actions don't require usage of `[data_tag]` while other do. `[data_tag]` argument is similar to structure of `/summon` command's `<data_tag>` [argument](http://minecraft.gamepedia.com/Commands#summon). For more information about constructing the `[data_tag]` argument, see **[actions](./Actions)** page.
+
+You can use *tab completion* for `<action_type>` argument. 
 
 ## Side note regarding string arguments 
 
