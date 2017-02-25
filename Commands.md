@@ -1,4 +1,6 @@
-This mod provides lots of **commands**. This page is a detailed documentation of these **commands**. All **commands** in this document are presented in alphabetical order. *Sub-commands* are presented in logical order.
+This mod provides lots of **commands**. This page is a detailed documentation of these **commands**. All **commands** in this document are presented in alphabetical order. *Sub-commands* are presented in logical order, though.
+
+**Important**: since `1.4.7`, `/morph` command was removed from Blockbuster, due to integration with Metamorph mod. Metamorph has its own `/morph` command, but it has completely different syntax.
 
 ### Command Syntax Legend
 
@@ -8,7 +10,6 @@ This mod provides lots of **commands**. This page is a detailed documentation of
 |Wrapped in `[` and `]`|Optional command argument.|
 |`|` in the argument|Or (for example, `<a|b>` is type in `a` or `b`).|
 |`...` on the end of argument|Multiple values, semantics are usually described further.|
-
 
 # Action command
 
@@ -24,7 +25,7 @@ To record a player recording or stop recording, you would use following syntax o
 
 This will start recording **player recording** with name `<filename>`. You can also specify optionally `[x]`, `[y]` and `[z]` coordinates of **director block** to make it playback all **actors** except the one that has same `<filename>`. This is helpful if you want to be synchronize **player recording** with other **actors** from the same **director block**.
 
-When you'll want to stop recording, you can either input the same command again, or use following *sub-command* of action **command**:
+When you'll want to stop recording, you can either input the same command again, or use following *sub-command*:
 
     /action stop
 
@@ -34,9 +35,11 @@ To playback already recorded **player recording**, you would use following synta
 
     /action play <filename> [name_tag] [model] [skin] [invincibility]
 
-This will play a **player recording** with a *ghost actor*. If only `<filename>` specified, it will playback **player recording** with dummy **actor**. Otherwise it will play an **actor** with given `[name_tag]` name, **custom model** `[model`], `[skin`] and with `[invincibility]`. 
+This will play a **player recording** with a *ghost actor*. If only `<filename>` specified, it will playback **player recording** with dummy **actor**. Otherwise it will play an **actor** with given `[name_tag]` name, **custom model** `[model]`, `[skin]` and with `[invincibility]`. 
 
 All of those arguments are strings, except `[invincibility]` flag. `[invincibility]` can be either `0`, `false` or `1`, `true`. By default it's `false`.
+
+**Important**: you can't specify a Metamorph morph with this command. Unfortunately, this command only works with Blockbuster's **[custom models](./Custom-Models)**.
 
 ## Managing client loaded player recordings
 
@@ -46,7 +49,7 @@ You can request **player recording** from the server using this *sub-command* sy
 
     /action request <filename>
 
-This will request a **player recording** from the server to be delivered on the client and saved for storage.
+This will request a **player recording** from the server to be delivered on the client and saved in the memory for storage (until server will decide to unload **player recording**).
 
 You can also clear loaded **player recordings** on the client. Simply invoke this *sub-command*:
 
@@ -61,6 +64,14 @@ Director **command** starts, stops or toggles **director block** playback at spe
 The feedback message will be provided for every of these actions. If **command**, wouldn't be able to find a **director block**, it will inform you that there's no **director block** at given coordinates.
 
 If you `play` while **director block** is already played, **command** will inform you that it's already played. If you `stop` **director block** which isn't playing, **command** will inform you that the **director block** isn't playing.
+
+## Director spawn
+
+There's also another syntax of `/director` **command** for spawning actors at specified tick:
+
+    /director spawn <x> <y> <z> <tick>
+
+This syntax of command will spawn **actors** in *pause mode* (they will stay idle, even in air) on specified `<tick>`. This command is helpful for positioning cameras.
 
 # Camera command
 
@@ -110,9 +121,31 @@ If you want not only clear the **camera** profile, but also rename it (see `/cam
 
 This will create new **camera** profile with no *camera fixtures* and with different `<filename>`.
 
-## Camera visual settings
+## Camera settings
 
-Camera **command** also provides few commands for managing visual properties of the **camera** like *Field-Of-View* (FOV) and camera *roll*.
+Camera **command** also provides few commands for managing properties of the **camera** like *position*, *rotation*, *Field-Of-View* (FOV) and camera *roll*.
+
+### Positioning camera
+
+To set position or move camera relatively, you would use following syntax of camera **command**:
+
+    /camera step [x] [y] [z]
+
+This command works like `/tp` command, if no relative values are given. It will teleport you to `[x]`, `[y]` and `[z]`. You can also provide relative values using `+` or `-` signs.
+
+For example, if your position is (`500`, `3`, `100`), and if you'll use execute this **command**:
+
+    /camera step 490 +1 -10
+
+You will be teleported to (`490`, `4`, `90`). As you can see `+1` and `-10` is relative, thus resulting into `4` and `90`, instead of `1` and `-10`.
+
+### Rotating camera
+
+To rotate the camera, you would use following syntax of camera **command**:
+
+    /camera rotate [yaw] [pitch]
+
+This command works similiar to `/camera step` command, but applies on camera's yaw (horizontal rotation) and pitch (vertical rotation). Relative values work with this command too.
 
 ### Setting or getting FOV
 
@@ -206,20 +239,55 @@ If you want to know the duration of *camera fixture* in current **camera** profi
 
 	/camera duration 0
 
-### Configuring points in path fixture
+### Working with path fixture
 
 There's only one type of *camera fixture* that requires more than just adding or editing itself, and it's the path fixture. Path fixture lets you create smooth **camera** movement, but to configure these paths you need to modify the points in the path.
 
-The syntax of **command** to manage path points in path fixture is following:
+Initially, `/camera path` command was a **command** which does one thing, but due to being different from other *camera fixtures*, it was transformed (in `1.4.7`) into a sub-command with its own sub-commands.
 
-	/camera path <fixture_index> [remove_point]
+#### Adding a point
 
-**Note**: you need to create path *camera fixture* first, before managing the 
-path fixture.
+To add a point to a path fixture, you would use following syntax of camera path sub-command:
 
-If you'll provide only the `<fixture_index>` argument, the **command** will add a point to path fixture based on the player's position and rotation. If you'll provide also a `[remove_point]` argument, it will remove point from path fixture at given index.
+    /camera path add <index> [point]
 
-#### Teleporting to camera fixture
+This command will add a point based on current player's properties into a path fixture at index `<index>` in camera profile. If `[point]` argument not specified, the point will be added into the end of path fixture, otherwise before point at index `[point]` in path fixture.
+
+#### Editing a point
+
+To edit a point in a path fixture, you would use following syntax of camera path syb-command:
+
+    /camera path edit <index> <point>
+
+This command will edit a point based on current player's properties in path fixture at index `<index>` in camera profile. 
+
+#### Removing a point
+
+To remove a point from path fixture, you would use following syntax of camera path syb-command:
+
+    /camera path remove <index> <point>
+
+This command will remove a point at index `<point>` in a path fixture at index `<index>` in **camera profile**.
+
+#### Move a point
+
+With `/camera path` sub-command you can also move points. Use following syntax to move a point in path fixture:
+
+    /camera path move <index> <from> <to>
+
+This command will move point at `<from>` index before point at `<to>` index in a path fixture at `<index>` in current **camera profile**.
+
+#### Go to a point
+
+Main difficulty of using `/camera goto` with path fixtures is the need to make some calculations for `[progress]` argument (i.e. dividing desired `[progress]` by amount of points in a path fixture, in one word normalizing `[progress]`).
+
+With `/camera path goto` sub-command, you can do it much easier:
+
+    /camera path goto <index> <point>
+
+This command will teleport and setup your all camera properites (rotation, camera roll and FOV) to point's attributes which is at `<point>` index in path fixture which is at `<index>` in current **camera profile**.
+
+### Teleporting to camera fixture
 
 Sometimes you may want to teleport to a *camera fixture*. This might be necessary to edit *camera's fixture* position or a point in the path fixture. You can use following camera **command** syntax to teleport to specific *camera fixture*:
 
@@ -257,18 +325,6 @@ If the model was successfully exported, it will leave a message with the link to
 - IO error (not enough space, no permission to save file to the disk, etc.).
 
 **Note**: this command isn't perfect and only suitable for exporting the general shape of the in-game model of simple mobs. You will likely want to edit the model in [model editor](https://mchorse.github.io/mcme/) to achieve desired result for your model.
-
-# Morph command
-
-Morph command is a **client-side** command which allows you to morph into different **custom models**. Use following **command** syntax:
-
-    /morph <model> <skin>
-
-You can use "tab completion" to cycle through `<model>` or `<skin>`. If command won't find requested model, it will inform you that `<model>` doesn't exist.
-
-Player morphing is mostly used for aesthetic purposes and as a developing feature for my other mods. However, you can use it as you wish to use it. Even for role-plays or some other weird stuff you can come up with.
-
-For more information, see page about **[custom models](./Custom-Models)**.
 
 ## Side note regarding string arguments 
 
