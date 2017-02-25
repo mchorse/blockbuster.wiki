@@ -13,11 +13,12 @@ To manage **director block** cast, you simply right click **director block**. **
 
 To add an **actor** to **director block**, you can either use *registering item* or use the field under "Director block" title. Simply enter `<filename>` of the **player recording**, press `Enter` key, select newly created *replay* (that's how stored **actors** called in **director block**), and start editing.
 
-Right panel has the same fields as *actor configuration* GUI, but with an expansion of metadata fields like `Name` (`[name_tag]`), `Recording ID` (`<filename>`) and `Can be killed?` (`[invincibility]`). There are also buttons in the top right corner for several actions:
+Right panel has the same fields as *actor configuration* GUI, but with an expansion of metadata fields like `Name` (`[name_tag]`), `Recording ID` (`<filename>`) and `Can be killed?` (`[invincibility]`). There are also buttons in the top section for several actions:
 
 - `Detach` button is responsible for detaching an attached actor with *registering item*. Basically it will make this *replay* into a *ghost actor* *replay*.
 - `Remove` button will remove this *replay* from **director block**.
 - `Record` button will send you a message in the chat with a clickable a command to start recording a *ghost actor* attached to this **director block**. Keep in mind, though, if you renamed `Recording ID` after clicking `Record` button, you'll have to click it again to generate a new command.
+- `Duplicate` button will duplicate currently selected replay and add it to the end. Very helpful for creating lots of replay entries with similar morphs.
 
 Other than that, it's the same thing as using **commands**, but more convenient and friendly.
 
