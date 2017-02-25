@@ -1,5 +1,7 @@
 **Custom models** are JSON files (which have `json` file extension) from which  3D models are built in the game. These JSON files, **custom models**, are basically describe how the model will look in the game. Custom models can be used by **actors** and players (for morphing).
 
+**Custom models** are constructed by Blockbuster and then passed to Metamorph (basically making them powered by Metamorph).
+
 ## Custom model storage
 
 Custom models can be stored in two places on the disk:
