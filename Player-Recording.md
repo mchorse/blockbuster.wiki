@@ -1,48 +1,18 @@
 **Player recording** is the most important feature, *I tell ya*. It's as fundamental for you machinimas as breathing in real life (probably). 
 
-**Player recording** is a file saved in the world save's folder `blockbuster/records` which contains information about player and his actions which can be played back. The extension of a **player recording** is a generic `*.dat` file extension, however, format of the **player recording** files is NBT (the format written by Notch, and used heavily by Minecraft for storing data on the disk). That means that you can browse the content of those files with app such as NBTExplorer.
+**Player recording** is a file saved in the world save's folder `blockbuster/records` which contains information about player and his actions which can be played back. The extension of a **player recording** is a generic `*.dat` file extension, however, the format is gzipped [NBT](http://minecraft.gamepedia.com/NBT_format). You can browse the content of those files with app such as NBTExplorer.
 
-Older versions of Blockbuster mod, stored their **player recordings** in binary format which isn't flexible and will likely cause incompatibilities between versions even with in a tiny change in the format.
+Older versions of Blockbuster mod (prior `1.4`), stored their **player recordings** in binary format which isn't flexible and will likely cause incompatibilities between versions even with in a tiny change in the format.
 
-## Data storage
-
-Blockbuster mod records following player properties for every *frame*:
-
-- Player's position (`X`, `Y`, `Z`) in the world.
-- Player's motion (`MX`, `MY`, `MZ`), basically acceleration, used for elytra calculations mostly.
-- Player's rotation (`RX` yaw, `RY` pitch, `RZ` yaw head).
-- Mount's rotation (`MRX` yaw, `MRY` pitch).
-- Player's fall distance (`Fall`).
-
-There are also some boolean flags that stored in the **player recording** for every *frame*:
-
-- Is player is in air (`Airborne`).
-- Is player flying elytra (`Elytra`).
-- Is player is on the ground (`Ground`).
-- Is player sneaking (`Sneaking`).
-- Is player sprinting (`Sprinting`).
-
-**Player recording** also supports some of the *actions* that can be done by player, but not all of them (so you're limited to doing following actions in your machinimas):
-
-- Chat message – output some message in the chat.
-- Breaking block – breaks block (like in creative).
-- Drop an item action – drops an item. Happens when player presses `Q` key.
-- Equip action – equips an item on a character (armor slots and hand slots).
-- Interact block action – interacts with a block (push a button, flip the lever, etc.).
-- Morph action – morphs into `<model>` and `<skin>`. Happens when player uses `/morph` **command** during recording.
-- Mounting action – mounts an entity.
-- Place block action – places a block in the world.
-- Shoot arrow action – shoots an arrow.
-- Swipe action – happens when player places a block, breaks a block, attacks or just left clicks.
-
-For every **player recording** *frame*, it also stores an *action*, if there any. Otherwise, nothing is being stored.
+You should read first secion of this page, because second section (`Data storage`) is a technical documentation. You probably won't need to know how data is stored, however, make sure to check out **[actions](./Actions)** page, if you're planning to use `/record set` command.
 
 ## Playing and recording player recordings
 
 To record a **player recording** you can use:
 
 - `/action record` **command**.
-- Interact with attached **actor** to **director block** while holding no items.
+- Interact (while sneaking) with attached **actor** to **director block** while holding no items.
+- Press `Record` button in **director block** GUI, open up chat and press `click here` label.
 
 To playback a **player recording** you can use:
 
@@ -50,3 +20,36 @@ To playback a **player recording** you can use:
 - Use an attached *playback button* to **director block**.
 
 For more information, see pages about **[actors](./Actors)**, **[commands](./Commands)** and **[items](./Items)**.
+
+## Data storage
+
+Every **player recording** has a root tag compound with some meta information and the actual recorded data. 
+
+- `Version` (short) – version of **player recording** file format. Will be used in future to fix or read older **player recordings**. Currently it's always `131`, and Blockbuster doesn't really use this property, yet.
+- `Delay` (byte) – delay in ticks between frames. It let's Blockbuster mod how fast to playback this **player recording**. You can change this value by changing the `Recording delay` mod option. `1` is 20 frames recorded per second, `2` is 10 frames recorded per second, `3` is about 6 frames recorded per second, and so on. Bigger the number, it will take less space for player recording. Unfortunately, anything above `2` is unusable, since there's no interpolation (*coming soon...*).
+- `Frames` (list of compound tags) – contains actually recorded data for every frame.
+
+### Frames list
+
+Frames list consist out of compound tags which every stores information about *frame*. **Frame** consist out of basic properties which are being injected into actor during playback.
+
+Here are all properties which are stored inside one *frame*:
+
+- `X`, `Y`, `Z` (float) – position in the world
+- `MX`, `MY`, `MZ` (float) – motion (used for elytra)
+- `RX`, `RY`, `RZ` (float) – rotation (yaw, pitch and yaw head respectively)
+- `MRX`, `MRY` (float) – mount's rotation (present only when )
+- `Fall` (float) – fall distance
+- `Airborne` (boolean) – in air?
+- `Elytra` (boolean) – using elytra?
+- `Ground` (boolean) – on ground?
+- `Sneaking` (boolean) - is sneaking?
+- `Sprinting` (boolean) – is sprinting?
+- `Hands` (byte) – active hand indicator
+- `Action` (compound) – stores type of an *action* and its data
+
+For every **player recording** *frame*, it also stores an *action*, if there any. Otherwise, there's no `Action` compound tag. Every *action* stores its data and type:
+
+- `Type` (byte) – type of the action
+
+For more information about data structure for every action, take a look at page about **[actions](./Actions)**.
