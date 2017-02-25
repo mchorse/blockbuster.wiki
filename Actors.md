@@ -1,6 +1,6 @@
-**Actors** are mod entities that are used for playing back player recorded actions (**player recordings**). Their outer look can be customized using **custom models**, and they can be attached to **director block**.
+**Actors** are mod entities that are used for playing back player recorded actions (**player recordings**). Their outer look can be customized using **custom models** or Metamorph morphs, and they can be attached to **director block**.
 
-Default **actor's** model is `steve`, and default **actor's** skin is test crash dummy. 
+By default **actor**'s morph is `steve` morph with default skin (crash test dummy).
 
 For more information, see pages about **[player recording](./Player-Recording)**, **[custom models](./Custom-Models)** and **[director blocks](./Director-Block)**.
 
@@ -13,6 +13,12 @@ In other pages of this Wiki, you've probably seen a term *ghost actors*. This se
 Example of a *ghost actor* is an actor that was spawned with `/action play` **command** or an actor that was spawned from **director block** *replay* with detached actor (meaning a *ghost actor*).
 
 For more information, see pages about **[commands](./Commands)** and **[director block](./Director-Block)**.
+
+## Riding actors
+
+Since `1.4.7`, you can ride an actor. This creates some cool possibilities for machinimas. It's not only makes it easier to record actors on mounts (because some mounts, such as horses, allow only the owner to mount it), but also allows some pretty fun combinations such as an enderman riding an ender dragon, or a cat riding a dog.
+
+To mount an actor, simply right click it. 
 
 ## Using actors
 
