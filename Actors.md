@@ -16,7 +16,7 @@ For more information, see pages about **[commands](./Commands)** and **[director
 
 ## Riding actors
 
-Since `1.4.7`, you can ride an actor. This creates some cool possibilities for machinimas. It's not only makes it easier to record actors on mounts (because some mounts, such as horses, allow only the owner to mount it), but also allows some pretty fun combinations such as an enderman riding an ender dragon, or a cat riding a dog.
+Since `1.4.7`, you can ride an actor. This creates some cool possibilities for machinimas. It's not only makes it easier to record actors on mounts (because some mounts, such as horses, allow only the owner to mount it), but also allows some funny combinations such as an enderman riding an ender dragon, or a cat riding a dog.
 
 To mount an actor, simply right click it. 
 

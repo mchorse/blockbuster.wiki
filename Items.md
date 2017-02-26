@@ -8,7 +8,7 @@ With this GUI, you can change **actor's** outer look using morph picker and visi
 
 ### Actor Spawn Egg
 
-As any monster spawn eggs, actor spawn egg spawn a default **actor** with `steve` custom model and default test dummy skin.
+As any monster spawn egg, actor spawn egg spawns a default **actor** `steve` with crash test dummy skin.
 
 For more information, see page about **[actors](./Actors)**.
 

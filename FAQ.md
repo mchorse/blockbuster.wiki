@@ -4,4 +4,9 @@
 **Q**: I got my skin working on an actor, but it looks very weird! Help?  
 **A**: You put your skin into wrong skins folder. 64 by 64 pixels skins go to `alex/skins`. 64 by 32 pixels skins to got `steve/skins`.
 
+<!-- Tweet me, baby... Just kidding, it's a test whether somebody actually reads (or rather needs) Blockbuster wiki, sigh. -->
+
+**Q**: Why are you *sooo* **handsome**?  
+**A**: Well, thanks, I *practice*...
+
 If you run into other problems, which aren't described here, make sure to let me know. Thanks for reading!

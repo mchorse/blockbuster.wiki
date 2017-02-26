@@ -10,13 +10,13 @@ There can be only one action in a frame (it is likely to be changed in the futur
 
 ## Actions
 
-This section describes every action available in Blockbuster. Some actions have been available in the past but were removed aren't listed here, only the one that present in latest version.
+This section describes every action available in Blockbuster. Some actions have been available in the past but were removed and aren't listed here. Only present actions are listed here.
 
 Title of every action also includes *string* name and *byte* ID value of the action (in parentheses).
 
 ### Chat action (`chat`, 1)
 
-This action is responsible for sending a chat message to all online players. It has only one attribute besides its type:
+This action is responsible for sending a chat message to all online players on the server. It has only one attribute besides its type:
 
 * `Message` (string) – message to be sent to all online players. Supports formatting, every `[` character will be replaced with `§`. For more information about formatting, see [formatting codes](http://minecraft.gamepedia.com/Formatting_codes) page on Minecraft wiki.
 
@@ -34,7 +34,7 @@ Example of usage with `/record set`:
 
 ### Drop action (`drop`, 3)
 
-This action makes actor look like it's dropping an item. Besides its type, it also stores compound tag that describes an item which supposed to be dropped:
+This action makes actor drop an item. Besides its type, it also stores compound tag that describes an item which supposed to be dropped:
 
 * `Data` (compound tag) – data that describe an item. See [item data tag specification](http://minecraft.gamepedia.com/Player.dat_format#Item_structure) for more information about how to set it up. 
 
@@ -84,7 +84,7 @@ This action is responsible for placing a block in the world. This action is also
 
 Example of usage with `/record set`:
 
-    /record set notch 10 
+    /record set notch 10 place_block {X:0,Y:3,Z:0,Meta:0,Block:"minecraft:block"}
 
 ### Mounting action (`mounting`, 8)
 
@@ -154,7 +154,7 @@ Example of usage with `/record set`:
 
 This action damage the actor. This is currently used to record a player which executes `/kill` command. Yeah... Besides its type, this action also stores how much damage to inflict:
 
-* `Damage` (float) – how much damage to apply. `20.0` is 10 hearts, this will killing an actor.
+* `Damage` (float) – how much damage to apply. `20.0` is 10 hearts, this will kill the actor.
 
 Example of usage with `/record set`:
 

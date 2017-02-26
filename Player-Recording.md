@@ -31,14 +31,14 @@ Every **player recording** has a root tag compound with some meta information an
 
 ### Frames list
 
-Frames list consist out of compound tags which every stores information about *frame*. **Frame** consist out of basic properties which are being injected into actor during playback.
+Frames list consist out of compound tags which for every entry (compound tag) stores information about *frame*. **Frame** consist out of basic properties which are being injected into actor during playback.
 
 Here are all properties which are stored inside one *frame*:
 
 - `X`, `Y`, `Z` (float) – position in the world
 - `MX`, `MY`, `MZ` (float) – motion (used for elytra)
 - `RX`, `RY`, `RZ` (float) – rotation (yaw, pitch and yaw head respectively)
-- `MRX`, `MRY` (float) – mount's rotation (present only when )
+- `MRX`, `MRY` (float) – mount's rotation (present only when actor is riding)
 - `Fall` (float) – fall distance
 - `Airborne` (boolean) – in air?
 - `Elytra` (boolean) – using elytra?

@@ -27,9 +27,9 @@ There are several types of *camera fixtures* present in Blockbuster mod. To be e
 
 ## Camera profile representation
 
-Blockbuster provides mechanism to visually represent *camera profile*. Rendering can be toggled (shown or hidden), using `P` key (by default), initially it should be enabled, though. 
+Blockbuster provides mechanism to visually represent *camera profile* in the world. Rendering can be toggled (shown or hidden), using `P` key (by default), initially it should be enabled, though. 
 
-When you add a *camera fixture*, you should see a colored pixelated circle with a number inside it and a label `100t`, for example. The color of circle represents type of *camera fixture* (see definitions of colors below). The number inside of the circle indicates the index of the fixture in *camera profile*. And finally the label above states the duration of this *camera fixture* in ticks (thus `t` is for ticks).
+When you add a *camera fixture*, if you'll step backward, you should see a colored pixelated circle with a number inside it and a label `100t`, for example. The color of circle represents type of *camera fixture* (see definitions of colors below). The number inside of the circle indicates the index of the fixture in *camera profile*. And finally the label above states the duration of this *camera fixture* in ticks (thus `t` is for ticks).
 
 * Teal (`#169E65`) – **idle** *camera fixture*
 * Purple (`#6821AE`) – **path** *camera fixture*
@@ -45,7 +45,7 @@ Most of these management stuff is covered in page about **[commands](./Commands)
 
 ## Path fixture interpolation
 
-In `1.4.7` cubic *interpolation* for path fixture was added to Blockbuster. Cubic interpolation, in comparison to linear interpolation, produces smooth movement of the camera int terms of both position and rotation.
+In `1.4.7` cubic *interpolation* for path fixture was added to Blockbuster. Cubic interpolation, in comparison to linear interpolation, produces smooth movement of the camera in terms of both position and rotation.
 
 To change path fixture's *interpolation* method, you would use `/camera edit` command. To change path fixture's *interpolation* to cubic:
 
@@ -61,11 +61,11 @@ For more information, see **[commands](./Commands)** page.
 
 Since `1.4.7`, 10 key bindings and 2 sub-commands were added for precise camera positioning. From those 10 keybindings, 6 are responsible for positioning across 3 axes in both directions (negative and positive), and 4 are responsible for camera yaw and pitch rotation (also in both directions).
 
-By default those keys aren't configured, you'll have to configure them by yourself. Sub-commands, though, are covered in page dedicated to **[commands](./Commands)**.
+By default those keys aren't configured, you'll have to configure them by yourself. Sub-commands, though, are covered in page dedicated to **[commands](./Commands)** (see `/camera step` and `/camera rotate`).
 
 ## Camera markers
 
-**Camera marker** is a handy feature that helps you synchronize *camera fixture's* duration with **player recordings**. 
+**Camera marker** is a handy feature that will help you synchronize *camera fixture's* duration with **player recordings**. 
 
 To use this feature, you need to start recording a **player recording** and press `Camera marker` key (which `V` by default). This will record how much ticks has passed since beginning and how much passed since the last *camera marker*. 
 
