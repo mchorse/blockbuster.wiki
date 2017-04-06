@@ -130,8 +130,9 @@ This action morphs (or demorphs) an actor. Morphs are provided by Metamorph. Bes
     * `Model` (string) – name of the **custom model**
     * `Skin` (string) – name of the skin
 * Metamorph's syntax:
-    * `Name` (string) – name of the morph
-    * ...
+    * `Morph` (compound):
+        * `Name` (string) – name of the morph
+        * variable keys ...
 
 For Metamorph's syntax, there might be different types of morphs, and there they will have different set of data.
 
@@ -140,7 +141,7 @@ Example of usage with `/record set`:
     /record set notch 10 morph {Model:"steve",Skin:"notch_laughs_1"}
     
     # Same thing but with Metamorph's syntax
-    /record set notch 10 morph {Name:"blockbuster.steve",Skin:"blockbuster.actors:steve/notch_laughs_1"}
+    /record set notch 10 morph {Morph:{Name:"blockbuster.steve",Skin:"blockbuster.actors:steve/notch_laughs_1"}}
 
 ### Attack action (`attack`, 13)
 
