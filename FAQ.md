@@ -18,7 +18,7 @@ I guess, You put your skin into wrong skins folder. 64 by 64 pixels skins go to 
 
 It might be either a bug, or incorrect version of Metamorph. Before submitting a bug report, make sure you're using the correct version of Metamorph with Blockbuster mod. 
 
-To check out which version of Metamorph you need, check the <!-- goddamn ffs --> change log on [GitHub](https://github.com/mchorse/blockbuster/blob/master/CHANGELOG.md) or extract `blockbuster.jar` and open file `CHANGELOG.md` with a text editor.
+To check out which version of Metamorph you need, check the <!-- goddamn ffs --> change log on [GitHub](https://github.com/mchorse/blockbuster/blob/master/CHANGELOG.md) or extract `blockbuster.jar` (using any unzip app/program) and open file `CHANGELOG.md` with a text editor.
 
 ### Why are you *sooo* handsome?  
 
