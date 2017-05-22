@@ -6,8 +6,6 @@ From `README.md`.
 
 This Wiki is written for Blockbuster `1.4.7`. Blockbuster mod is currently available for Minecraft `1.10.2`, `1.9.4` and `1.11.2`, and it also depends on [Metamorph](https://minecraft.curseforge.com/projects/metamorph). All you need to know about Blockbuster mod is described in this Wiki. If something is missing, let me know.
 
-**Attention**: this is updated Wiki for unpublished release. If you reading this while using anything below `1.4.7`, I suggesting you to check out the [preview build](https://www.dropbox.com/s/wcyuzkzevcqvsbq/mods.zip?dl=0) (for `1.10.2`).
-
 ### Content table
 
 |Section|Description|
