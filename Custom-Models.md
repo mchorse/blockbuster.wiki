@@ -39,6 +39,28 @@ This process assumes that you already put your **custom model** in the `config` 
 
 If you add skins if game is already up and running, you may want to execute `/model request` command to update skins (and also custom models). 
 
+## OBJ models
+
+Custom models by themselves aren't cool enough because they're *blocky*? Fear not, in `1.4.9`, OBJ loader was introduced and you can use custom geometry and texture UVs for you custom models!
+
+In order to load a OBJ model, you need learn few things first. 
+
+1. OBJ models **do not** replace custom models completely, but rather they replace the geometry, UVs and normal data for every corresponding limb names. So basically, you can have both OBJ and custom model cube limbs in the same model.
+2. OBJ models use the same texture from `skins` folder as custom models, so you'll have to include textures fro both OBJ model and default cubed limbs in the **same texture**.
+3. Every limb that has the same name as an object in OBJ model, would be replaced with OBJ data (but only if `providedObj` property of custom model is set to `true` or "Provides OBJ model?" checkbox is checked in model editor).
+
+If you got it, we're ready to add OBJ to a custom model. *Video tutorial coming soon*.
+
+### Adding OBJ model to custom model
+
+So I assume you already have some custom model that will use an OBJ model. First go into integrated model editor. Press the cog icon, check "Provides OBJ model?", press "Done" button, save the model and exit the GUI.
+
+Now we can place the actual `.obj` file. I assume you have some `.obj` model. Copy/drag it to model's folder (where you have your `model.json` file), and rename it to `model.obj`, this file will be used for loading OBJ data.
+
+Once you get back to Minecraft, you will or not be able to see your OBJ model rendered on custom model. In any case, the OBJ loading mechanism is simply **replaces** limbs in the custom model with the same name as in the OBJ file. 
+
+Unfortunately, OBJ files don't provide the median point (i.e. the anchor), so you gotta do it manually. In `1.4.9`, there is a special field introduced in the Pose section. This field specifies the origin of OBJ file. If you input some correct values, you might get the correct anchor. Well, that's it.
+
 ## Default custom models
 
 By default, Blockbuster comes with three default **custom models**, `steve`, `alex` and `fred`. `steve` model looks exactly like Steve (no overlays, 64x32 skins), `alex` is Alex's model (3px wide arms, overlay layer, 64x64 skins) and `fred` is like `steve` but 64x64 (4px wide arms, overlay layer, 64x64 skins).
@@ -53,6 +75,8 @@ To add a skin for those two models you just follow steps from above, except acqu
 - World save's `blockbuster/models/alex/skins`
 - `config/blockbuster/models/fred/skins`
 - World save's `blockbuster/models/fred/skins`
+
+Default models can be **overriden** (since `1.4.9`). Simple place your own `model.json` file into any of default models (`steve`, `alex` or `fred`) and refresh models.
 
 ### Which default model to use?
 
