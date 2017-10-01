@@ -1,4 +1,4 @@
-This page describes **player recording** actions. It's quite useful for those who are wondering about the format of actions, or who want to construct actions with `/record set` command.
+This page describes **player recording** actions. It's quite useful for those who are wondering about the format of actions, or who want to construct actions with `/record add` command.
 
 Also, for more information, see **[commands](./Commands)** and **[player recording](./Player-Recording)** pages.
 
@@ -6,7 +6,7 @@ Also, for more information, see **[commands](./Commands)** and **[player recordi
 
 An action is a special member in **player recording**'s frame, which is responsible for executing some custom actions either with actor or in the world.
 
-There can be only one action in a frame (it is likely to be changed in the future). Actions stored in a compound tag in a frame's compound tag. Actions will store its type along with some specific data per type.
+Actions stored in frame's compound tag in a list of compound tags (so you can have multiple actions executed per frame). Actions will store its type along with some specific data per type.
 
 ## Actions
 
@@ -20,17 +20,17 @@ This action is responsible for sending a chat message to all online players on t
 
 * `Message` (string) – message to be sent to all online players. Supports formatting, every `[` character will be replaced with `§`. For more information about formatting, see [formatting codes](http://minecraft.gamepedia.com/Formatting_codes) page on Minecraft wiki.
 
-Example of usage with `/record set`:
+Example of usage with `/record add`:
 
-    /record set notch 10 chat {Message:"Look, [6gold[r!"}
+    /record add notch 10 chat {Message:"Look, [6gold[r!"}
 
 ### Swipe action (`swipe`, 2)
 
 This action makes actor swipe his hand. It has no additional data.
 
-Example of usage with `/record set`:
+Example of usage with `/record add`:
 
-    /record set notch 10 swipe
+    /record add notch 10 swipe
 
 ### Drop action (`drop`, 3)
 
@@ -38,9 +38,9 @@ This action makes actor drop an item. Besides its type, it also stores compound 
 
 * `Data` (compound tag) – data that describe an item. See [item data tag specification](http://minecraft.gamepedia.com/Player.dat_format#Item_structure) for more information about how to set it up. 
 
-Example of usage with `/record set`:
+Example of usage with `/record add`:
 
-    /record set notch 10 drop {Data:{id:"minecraft:sand",Count:1}}
+    /record add notch 10 drop {Data:{id:"minecraft:sand",Count:1}}
 
 ### Equip action (`equip`, 4)
 
@@ -56,9 +56,9 @@ This action makes an actor equip one of 6 slots with an item (two hands, head, c
 * `Id` (short) – numerical ID of the item. It was inherited from Mocap (forgot to review the code), basically it's used to identify whether to equip or *unequip* item provided in this action. Use `-1` to *unequip* item. For equipping, use anything above and equals to `0`.
 * `Data` (compound) – data that describe an item. See [item data tag specification](http://minecraft.gamepedia.com/Player.dat_format#Item_structure) for more information about how to set it up. 
 
-Example of usage with `/record set`:
+Example of usage with `/record add`:
 
-    /record set notch 10 equip {Slot:0,Id:0,Data:{id:"minecraft:diamond_sword",Count:1}}
+    /record add notch 10 equip {Slot:0,Id:0,Data:{id:"minecraft:diamond_sword",Count:1}}
 
 ### Shoot arrow action (`shoot_arrow`, 5)
 
@@ -68,9 +68,9 @@ This action makes an actor shoot an arrow. Besides its type, it also stores the 
 
 This action can shoot only regular arrows.
 
-Example of usage with `/record set`:
+Example of usage with `/record add`:
 
-    /record set notch 10 shoot_arrow {Charge:20}
+    /record add notch 10 shoot_arrow {Charge:20}
 
 ### Place block action (`place_block`, 7)
 
@@ -82,9 +82,9 @@ This action is responsible for placing a block in the world. This action is also
 * `Meta` (byte) – variant of the block (between 0 and 15)
 * `Block` (string) – ID of the block, like `minecraft:stone` or `minecraft:sand`
 
-Example of usage with `/record set`:
+Example of usage with `/record add`:
 
-    /record set notch 10 place_block {X:0,Y:3,Z:0,Meta:0,Block:"minecraft:block"}
+    /record add notch 10 place_block {X:0,Y:3,Z:0,Meta:0,Block:"minecraft:tnt"}
 
 ### Mounting action (`mounting`, 8)
 
@@ -96,13 +96,13 @@ This action is responsible for mounting or dismounting an actor with other entit
 
 `Most` and `Least` aren't necessary. If other entity by given UUID cannot be found, then actor tries to mount an entity which is within its reach (5 blocks away max).
 
-Example of usage with `/record set`:
+Example of usage with `/record add`:
 
-    /record set notch 10 mounting {Most:0,Least:0,Mounting:1b}
+    /record add notch 10 mounting {Most:0,Least:0,Mounting:1b}
 
 ### Interact with block action (`interact_block`, 9)
 
-This action interacts with a block. It's responsible for such things as pressing a button, toggling a lever or opening a door, for example. Besides its type, this action also stores a position of a block to interact with:
+This action interacts with a block. It's responsible for such things as pressing a button, toggling a lever or opening a door. Besides its type, this action also stores a position of a block to interact with:
 
 * `X` (int) – x coordinate of postion
 * `Y` (int) – y coordinate of postion
@@ -110,17 +110,17 @@ This action interacts with a block. It's responsible for such things as pressing
 
 This action doesn't work with inventory blocks, and may **crash** the game when interacting with chests, for example.
 
-Example of usage with `/record set`:
+Example of usage with `/record add`:
 
-    /record set notch 10 interact_block {X:10,Y:4,Z:10}
+    /record add notch 10 interact_block {X:10,Y:4,Z:10}
 
 ### Break block action (`break_block`, 10)
 
 This action breaks a block in the world. See `interact_block` action for data definition, because `break_block` action derives from `interact_block` action.
 
-Example of usage with `/record set`:
+Example of usage with `/record add`:
 
-    /record set notch 10 break_block {X:10,Y:4,Z:10}
+    /record add notch 10 break_block {X:10,Y:4,Z:10}
 
 ### Morph action (`morph`, 12)
 
@@ -136,20 +136,20 @@ This action morphs (or demorphs) an actor. Morphs are provided by Metamorph. Bes
 
 For Metamorph's syntax, there might be different types of morphs, and there they will have different set of data.
 
-Example of usage with `/record set`:
+Example of usage with `/record add`:
 
-    /record set notch 10 morph {Model:"steve",Skin:"notch_laughs_1"}
+    /record add notch 10 morph {Model:"steve",Skin:"notch_laughs_1"}
     
     # Same thing but with Metamorph's syntax
-    /record set notch 10 morph {Morph:{Name:"blockbuster.steve",Skin:"blockbuster.actors:steve/notch_laughs_1"}}
+    /record add notch 10 morph {Morph:{Name:"blockbuster.steve",Skin:"blockbuster.actors:steve/notch_laughs_1"}}
 
 ### Attack action (`attack`, 13)
 
 This action is responsible for attacking other entities. Other entities will always receive `2.0` (but it may change in the future). This action stores no additional data.
 
-Example of usage with `/record set`:
+Example of usage with `/record add`:
 
-    /record set notch 10 attack
+    /record add notch 10 attack
 
 ### Damage action (`damage`, 14)
 
@@ -157,17 +157,17 @@ This action damage the actor. This is currently used to record a player which ex
 
 * `Damage` (float) – how much damage to apply. `20.0` is 10 hearts, this will kill the actor.
 
-Example of usage with `/record set`:
+Example of usage with `/record add`:
 
-    /record set notch 10 damage {Damage:5}
+    /record add notch 10 damage {Damage:5}
 
 ### Morph action action (`morph_action`, 15)
 
 This action is responsible for executing morph action. If actor's morph doesn't have an action, it does nothing. This action doesn't store additional data.
 
-Example of usage with `/record set`:
+Example of usage with `/record add`:
 
-    /record set notch 10 morph_action
+    /record add notch 10 morph_action
 
 ### Command action (`command`, 16)
 
@@ -175,6 +175,31 @@ This action is responsible for executing a command based on actor. `~` values wo
 
 * `Command` (string) – command to be executed on playback
 
-Example of usage with `/record set`:
+Example of usage with `/record add`:
 
-    /record set notch 10 command {Command:"/kill @e"}
+    /record add notch 10 command {Command:"/kill @e"}
+
+### Break block animation action (`break_animation`, 17)
+
+This action is responsible for triggering the breaking block animation (cracks on the block sides). Beside its type, it also stores the progress of the crack:
+
+* `X` (int) – x coordinate of postion
+* `Y` (int) – y coordinate of postion
+* `Z` (int) – z coordinate of postion
+* `Progress` (int) – the progress of the crack (values `0-9` are cracks, and anything else removes cracks)
+
+Example of usage with `/record add`:
+
+    /record add notch 10 break_animation {X:0,Y:4,Z:0,Progress:5}
+
+### Use item item (`use_item`, 18)
+
+This action is responsible for triggering use item method of one of the currently held items. Beside the type, it also stores the hand on which use item action should be executed:
+
+* `Hand` (byte) – the hand (`0` is the main hand and anything else is off hand)
+
+**Note**: the actors should actually hold some item in the hand in order for this action to take any effect.
+
+Example of usage with `/record add`:
+
+    /record add notch 10 use_item {Hand:0b}
