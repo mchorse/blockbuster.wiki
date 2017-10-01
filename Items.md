@@ -2,9 +2,13 @@ This page covers all items Blockbuster mod adds in the game. All these items are
 
 ### Actor Configuration Device
 
-*Actor configuration device* has only one function. Its function is to allow users to manage visual properties of an **actor**. Use this item on an **actor** to bring up an *actor configuration* GUI.
+*Actor configuration device*'s function is to allow users to manage visual properties of an **actor**. Use this item on an **actor** to bring up an *actor configuration* GUI.
 
-With this GUI, you can change **actor's** outer look using morph picker and visibility. Keep in mind, when an **actor** is attached to **director block**, those visual properties should be rather changed in **director block** GUI and not in *actor configuration* GUI (because visuals will be overwritten on the next **director block** playback).
+With this GUI, you can change several **actor's** properties such as morph, rotation angle, visibility and you can also *freeze* an **actor** (i.e. make static, not affected by motion). 
+
+**Keep in mind**, when an **actor** is attached to **director block**, those visual properties should be rather changed in **director block** GUI and not in *actor configuration* GUI (because visuals will be overwritten on the next **director block** playback).
+
+So it's useful only if you're making an actor as a decoration (i.e. statue or something more sophisticated using OBJ models).
 
 ### Actor Spawn Egg
 
@@ -20,19 +24,21 @@ For more information, see page about **[director blocks](./Director-Block)**.
 
 ### Playback Button
 
-*Playback button* is an item which is responsible for toggling playback of **director block** to which it is attached. It also starts **camera profile**, depending on its options.
+*Playback button* is an item which is responsible for toggling playback of **director block** to which it is attached. If Aperture is present, it may also start a **camera profile**, depending on its configuration.
 
-To attach a *playback button* to **director block**, you need to right click on **director block** while holding a *playback button* in your hand, a GUI will appear where you can set a camera mode for *playback button*.
+To attach a *playback button* to **director block**, you need to right click on **director block** while holding a *playback button* in your hand. It will be attached to the **director block**.
+
+If Aperture is present, a GUI will appear, when you're attaching a *playback button* to a **director block**, where you can set the camera mode for *playback button*.
 
 Currently supported camera modes:
 
 - `Do nothing` – only toggles playback of attached **director block**.
 - `Plays camera` – plays currently loaded **camera** profile.
-- `Load and play camera` – loads (if needed) and plays a **camera** profile specified in the `Profile filename` field above the `Camera mode` field.
+- `Load and play camera` – loads (if needed) and plays a **camera** profile selected by the user in the scroll list.
 
-You can use "tab completion" for `Profile filename` field.
+When you use (right click) *playback button*, it will start director block's playback and, depending on the camera options described above. 
 
-When you use (right click) *playback button*, it will start director block's playback and, depending on the camera options, bound camera profile playback. If you sneak while using *playback button*, it will **teleport you** on attached director block (very handy feature if you have multiple director blocks pretty far apart).
+Also, if you sneak while using *playback button*, it will **teleport you** to the nearest availble space near attached director block (very handy feature if you have multiple director blocks pretty far apart). It's configurable and can be disabled in mod options.
 
 ### Registering Device
 
@@ -40,4 +46,4 @@ When you use (right click) *playback button*, it will start director block's pla
 
 To attach a **director block** to *registering device*, you simply use *registering item* on a **director block**. From then, you can use this item on **actors** to attach them to attached **director block**.
 
-Since `1.4.7`, an attached *registering device* item can be use to open **director block** GUI. This very useful and makes managing replays in **director block** much easier.
+Since `1.4.7`, an attached *registering device* item can be use to open **director block** GUI. This very useful and makes managing replays within **director block** much easier.
