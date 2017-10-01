@@ -1,10 +1,10 @@
-**Player recording** is the most important feature, *I tell ya*. It's as fundamental for you machinimas as breathing in real life (probably). 
+**Player recording** is the most important feature, *I tell ya*. It's as fundamental for you machinimas as breathing in real life. 
 
-**Player recording** is a file saved in the world save's folder `blockbuster/records` which contains information about player and his actions which can be played back. The extension of a **player recording** is a generic `*.dat` file extension, however, the format is gzipped [NBT](http://minecraft.gamepedia.com/NBT_format). You can browse the content of those files with app such as NBTExplorer.
+**Player recording** is a file saved in the world save's folder `blockbuster/records` which contains information about player and his actions which can be played back. The extension of a **player recording** is a generic `*.dat` file extension, however, the format of the file is gzipped [NBT](http://minecraft.gamepedia.com/NBT_format). You can browse the content of those files with app such as NBTExplorer.
 
 Older versions of Blockbuster mod (prior `1.4`), stored their **player recordings** in binary format which isn't flexible and will likely cause incompatibilities between versions even with in a tiny change in the format.
 
-You should read first secion of this page, because second section (`Data storage`) is a technical documentation. You probably won't need to know how data is stored, however, make sure to check out **[actions](./Actions)** page, if you're planning to use `/record set` command.
+You should read first secion of this page, because second section (`Data storage`) is a technical documentation. You probably won't need to know how data is stored, however, make sure to check out **[actions](./Actions)** page, if you're planning to use `/record add` command.
 
 ## Playing and recording player recordings
 
@@ -38,7 +38,7 @@ Here are all properties which are stored inside one *frame*:
 - `X`, `Y`, `Z` (float) – position in the world
 - `MX`, `MY`, `MZ` (float) – motion (used for elytra)
 - `RX`, `RY`, `RZ` (float) – rotation (yaw, pitch and yaw head respectively)
-- `MRX`, `MRY` (float) – mount's rotation (present only when actor is riding)
+- `MRX`, `MRY` (float) – mount's rotation (present only if the player was riding)
 - `Fall` (float) – fall distance
 - `Airborne` (boolean) – in air?
 - `Elytra` (boolean) – using elytra?
@@ -46,7 +46,7 @@ Here are all properties which are stored inside one *frame*:
 - `Sneaking` (boolean) - is sneaking?
 - `Sprinting` (boolean) – is sprinting?
 - `Hands` (byte) – active hand indicator
-- `Action` (compound) – stores type of an *action* and its data
+- `Action` (list of compound tags) – stores list of compound tags for every *action* present (along with type and its own data in compounds)
 
 For every **player recording** *frame*, it also stores an *action*, if there any. Otherwise, there's no `Action` compound tag. Every *action* stores its data and type:
 
