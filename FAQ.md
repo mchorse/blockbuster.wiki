@@ -2,6 +2,10 @@ This section is dedicated to frequently asked questions and also a list of known
 
 If you run into other problems, which aren't described here, make sure to let me know.
 
+### Is Blockbuster multiplayer compatible?
+
+Kind of. It does supports player recording in multiplayer, but the way custom model system implemented is not the most multiplayer-friendly. In order to get custom models from the server, players must manually execute `/model request` command to download all custom models and skins (or you can enable a config option that says *download models on player log in*). Unfortunately, OBJ model downloading wasn't implemented in `1.4.9` (because I forgot about it), and there are few limitations hardcoded in Minecraft's core that doesn't allow sending very big packets.
+
 ### I cannot make my skin appear on my actor. They're black and purple. I'm using Minecraft `1.11.2`. Help?  
 
 If you're using Blockbuster for Minecraft `1.11.2`, then you need to rename your skins to lowercase. Minecraft code that is responsible for mapping the texture location *lowercases* the path to the texture, thus converting path from `skins/MySkin.png` to `skins/myskin.png` which isn't exist.
