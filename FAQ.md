@@ -32,8 +32,10 @@ The actor didn't died, because actors always deal `2.0` damage, no matter which 
 2. Or, kill him in recording, figure out the tick at which actor was killed (using either `/record search` command or Aperture's camera editor), and add a `damage` action using this command:
 
 ```
-/record add %filename_of_recording% %your_tick% damage
+/record add %filename_of_recording% %your_tick% damage {Damage:20}
 ```
+
+Where `%filename_of_recording%` is recording ID, and `%your_tick%` is that tick which you found using described methods above. This command will deal `20.0` damage to that actor (which should kill it).
 
 ### I recorded my actor hitting somebody else, and when I try to make it hit me, the actor doesn't deal me any damage. Help?
 
