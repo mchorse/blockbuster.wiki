@@ -23,3 +23,18 @@ I guess, You put your skin into wrong skins folder. 64 by 64 pixels skins go to 
 It might be either a bug, or incorrect version of Metamorph. Before submitting a bug report, make sure you're using the correct version of Metamorph with Blockbuster mod. 
 
 To check out which version of Metamorph you need, check the <!-- goddamn ffs --> change log on [GitHub](https://github.com/mchorse/blockbuster/blob/master/CHANGELOG.md) or extract `blockbuster.jar` (using any unzip app/program) and open file `CHANGELOG.md` with a text editor.
+
+### I recorded my actor killing my other actor. He didn't died. Help?
+
+The actor didn't died, because actors always deal `2.0` damage, no matter which weapons they hold. So, if you killed your actor in 4 blows (i.e. on average `5.0` damage per hit), then you need to either:
+
+1. Stop using that OP weapon and actually hit the actor 10 times and pretend he died.
+2. Or, kill him in recording, figure out the tick at which actor was killed (using either `/record search` command or Aperture's camera editor), and add a `damage` action using this command:
+
+```
+/record add %filename_of_recording% %your_tick% damage
+```
+
+### I recorded my actor hitting somebody else, and when I try to make it hit me, the actor doesn't deal me any damage. Help?
+
+I'm not sure why exactly this happens, but it looks like peaceful difficulty disables any damage that comes from mobs (including actors). Change your difficulty to easy to make your actor hit survival players.
