@@ -14,7 +14,7 @@ Simply rename all of your skins to lowercase names. `AlfredTheBUTTLER.png` shoul
 
 ### I got my skin working on an actor, but it looks very weird! Help?  
 
-I guess, You put your skin into wrong skins folder. 64 by 64 pixels skins go to `alex/skins`. 64 by 32 pixels skins to got `steve/skins`.
+I guess, You put your skin into wrong skins folder. 64 by 64 pixels skins go either to `alex/skins` (3px wide arms) or to `fred/skins` (4px wide arms). 64 by 32 pixels skins got to go to `steve/skins`.
 
 <!-- Tweet me, baby... Just kidding, it's a test whether somebody actually reads (or rather needs) Blockbuster wiki, sigh. -->
 
