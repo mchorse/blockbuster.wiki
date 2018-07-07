@@ -1,5 +1,7 @@
 This page describes **player recording** actions. It's quite useful for those who are wondering about the format of actions, or who want to construct actions with `/record add` command.
 
+It's possible to construct all of those actions in the player recording editor GUI (without knowing the format) as well.
+
 Also, for more information, see **[commands](./Commands)** and **[player recording](./Player-Recording)** pages.
 
 ## What is an action?
@@ -192,7 +194,7 @@ Example of usage with `/record add`:
 
     /record add notch 10 break_animation {X:0,Y:4,Z:0,Progress:5}
 
-### Use item item (`use_item`, 18)
+### Use item action (`use_item`, 18)
 
 This action is responsible for triggering use item method of one of the currently held items. Beside the type, it also stores the hand on which use item action should be executed:
 
@@ -203,3 +205,28 @@ This action is responsible for triggering use item method of one of the currentl
 Example of usage with `/record add`:
 
     /record add notch 10 use_item {Hand:0b}
+    
+### Use item block action (`use_item_block`, 19)
+
+This action is responsible for triggering use item block method of one of the currently held items. Beside the type, it also stores the hand on which use item action should be executed, and other data related to item block use method:
+
+* `Hand` (byte) – the hand (`0` is the main hand and anything else is off hand)
+* `PosX` (int) – x coordinate of block to use on the item
+* `PosY` (int) – y coordinate of block to use on the item
+* `PosZ` (int) – z coordinate of block to use on the item
+* `Facing` (byte) – which block face did player used when executing this action:
+    * `0` – down
+    * `1` – up
+    * `2` – north
+    * `3` – south
+    * `4` – west
+    * `5` – east
+* `HitX` (float) – x coordinate of hit vector within the block (the value should be between 0-1)
+* `HitY` (float) – y coordinate of hit vector within the block (the value should be between 0-1)
+* `HitZ` (float) – z coordinate of hit vector within the block (the value should be between 0-1)
+
+**Note**: the actors should actually hold some item in the hand in order for this action to take any effect.
+
+Example of usage with `/record add`:
+
+    /record add notch 10 use_item_block {Hand:0b,PosX:0,PosY:4,PosZ:10,Facing:1,HitX:0.25,HitY:1,HitZ:0.75}
