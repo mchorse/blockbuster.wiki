@@ -1,4 +1,4 @@
-**Actors** are mod entities that are used for playing back player recorded actions (**player recordings**). Their outer look can be customized using **custom models** or Metamorph morphs, and they can be attached to **director block**.
+**Actors** are Blockbuster entities that are used for playing back player recorded actions (**player recordings**). Their outer look can be customized using **custom models** or Metamorph morphs. **Director blocks** use actors to playback actions, by default (fake players can be used instead).
 
 By default **actor**'s morph is `steve` morph with default skin (crash test dummy).
 
