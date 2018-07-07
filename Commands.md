@@ -1,4 +1,4 @@
-This page is a detailed documentation of these **commands**. All **commands** in this document are presented in alphabetical order. *Sub-commands* are presented in logical order, though.
+This page is a detailed documentation of Blockbuster's **commands**. All **commands** in this document are presented in alphabetical order. *Sub-commands* are presented in logical order, though.
 
 ### Command Syntax Legend
 
@@ -21,7 +21,7 @@ To record a player recording or stop recording, you would use following syntax o
 
     /action record <filename> [x] [y] [z]
 
-This will start recording **player recording** with name `<filename>`. You can also specify optionally `[x]`, `[y]` and `[z]` coordinates of **director block** to make it playback all **actors** except the one that has same `<filename>`. This is helpful if you want to be synchronize **player recording** with other **actors** from the same **director block**.
+This will start recording **player recording** with name `<filename>`. You can also specify optionally `[x]`, `[y]` and `[z]` coordinates of **director block** to make it playback all **actors** except the one that has same `<filename>`. This is helpful if you want to be synchronize **player recording** with other **actors** from the same **director block** (`/action record` is also used by director block's `Record` button).
 
 When you'll want to stop recording, you can either input the same command again, or use following *sub-command*:
 
@@ -61,19 +61,31 @@ Director **command** starts, stops or toggles **director block** playback at spe
 
 The feedback message will be provided for every of these actions. If **command**, wouldn't be able to find a **director block**, it will inform you that there's no **director block** at given coordinates.
 
-If you `play` while **director block** is already played, **command** will inform you that it's already played. If you `stop` **director block** which isn't playing, **command** will inform you that the **director block** isn't playing.
+If you `play` while **director block** is already played, **command** will display error to you that it's already played. If you `stop` **director block** which isn't playing, **command** will display error to you that the **director block** isn't playing.
+
+There is also following syntax of this *sub-command* which allows you to edit two flags of director block:
+
+    /director <loop|disable_state> <x> <y> <z> <flag>
+
+This syntax allows you to edit `Loops` and `Disable states` of director block. `<flag>` argument is a boolean value, and can be either `true`, `1` or `false`, `0`.
+
+See a page about **[director block](./Director-Block)**, for more information.
 
 # Model command
 
 Model command is a **client-side** command which has some pretty useful utility functions related to models and textures.
 
-## Requesting models
+## Reloading models
 
-To request models from the server, you simply type in the **command** line:
+To reload models, you can use following *sub-command* syntax:
 
-    /model request
+    /model reload [force]
 
-There are no arguments for this **command**. When the models from the server has arrived on the client, this **command** will inform how much models and skins have been downloaded from the server.
+This will reload models in Blockbuster mod. If `[force]` argument is omitted, then only the models whose files (`model.json`, `model.obj` or `model.mtl`) were modified will be reloaded. Otherwise, if `[force]` was specified as `1` or `true`, Blockbuster will reload all models, no matter whether the model was modified or not.
+
+This command is useful for server owners, it allows you to reload server side models without reloading the server.
+
+Also, keep in mind that Blockbuster by default is reloading models (with no force) once you enter one of the Blockbuster or Metamorph GUIs on the client side.
 
 ## Exporting models
 
@@ -88,15 +100,17 @@ If the model was successfully exported, it will leave a message with the link to
 - Not a living mob type.
 - IO error (not enough space, no permission to save file to the disk, etc.).
 
-**Note**: this command isn't perfect and only suitable for exporting the general shape of the in-game model of simple mobs. You will likely want to edit the model in [McME](https://mchorse.github.io/mcme/) or integrated model editor to achieve the desired result for your model.
+**Note**: this command isn't perfect and only suitable for exporting the general shape of the in-game model of simple mobs. You will likely want to edit the model in tge integrated model editor to achieve the desired result for your model.
 
 ## Clearing the texture cache
 
 With `/model clear` command, you can clear texture cache for any of Blockbuster skins. 
 
-    /model clear
+    /model clear [path]
 
 This **command** will simple walk over all cached texture objects in Minecraft's texture manager and remove them (both from the manager and from GPU memory). This might be useful in the event if you stuck with *pink and purple* errored texture (after changing the path or renaming the file) or simply reloading only Blockbuster skins (instead of triggering the whole resource pack reloading mechanism).
+
+Optional `[path]` argument allows you to narrow down the list of Blockbuster skins you want to clear.
 
 ## Replacing textures in texture cache
 
@@ -124,7 +138,9 @@ This command will change pig's texture back to pig.
 
 # Record command
 
-In `1.4.7`, a new **command** was added to Blockbuster. This **command** is responsible providing sub-commands for working with **player recording** actions. It can be used for retreiving information about **player recording** or individual actions, searching for actions, and modifying them.
+In `1.4.7`, a new **command** was added to Blockbuster. This **command** is responsible providing *sub-commands* for working with **player recording** actions. It can be used for retreiving information about **player recording** or individual actions, searching for actions, and modifying them.
+
+In `1.5`, Blockbuster introduces player recording editor GUI for editing actions. You can use it instead of `/record add`, `/record search` and `/record remove`, but there are also other useful *sub-commands* which aren't featured in the GUI, since those aren't as difficult to use.
 
 For more information, see **[player recording](./Player-Recording)** and **[actions](./Actions)** pages.
 
@@ -135,6 +151,14 @@ With `/record info` sub-command, you can get information about player recording.
     /record info <filename>
 
 This command will output some properties of **player recording** such as version of format, delay betweeen frames, how many frames it contains, and few more.
+
+## Duplicating player recording file
+
+With `/record dupe` sub-command, you can create duplicate given player recording to a new file:
+
+    /record dupe <filename> <new_filename>
+
+This will create a copy of player recording `<filename>` file in the player recording folder under a `<new_filename>` file. This way you can back up easily player recording files, or use `/record clean` and `/record origin` to create some effects involving duplicate player recordings. 
 
 ## Get information about an action
 
@@ -179,6 +203,75 @@ To remove an action, use `/record remove` *sub-command*:
     /record remove <filename> <tick> [index]
 
 This **command** will remove an action in **player-recording** `<filename>` at given `<tick>` and `[index]`. If `[index]` argument is omitted, then this command will remove all actions at given `<tick>`.
+
+## Modifying frames
+
+### Changing origin
+
+If you want to change the initial position (and maybe rotate the player recording from original origin), use following *sub-command* syntax:
+
+    /record origin <filename> [rotation] [x] [y] [z]
+
+This command will change the origin point of frames and actions to either `[x]`, `[y]` and `[z]` (if all three of them are specified), or to current player's position. Besides that, you can also specify `[rotation]` in degrees, which will rotate all frames and actions, across Y axis, relative to original origin point.
+
+### Cleaning/replacing frame values
+
+With `/record clean` command you can modify specific frame properties, and set it to a given value.
+
+    /record <filename> <property> [value] [from] [to]
+
+This command will take given player recording by `<filename>` and replace all values of given `<property>` from `[from]` to `[to]` to either given `[value]` (it accepts `~` relative values) or frame value found at `[from]` frame.
+
+If `[from]` isn't specified, then this command will use `0` (first frame) as a default value.  
+If `[to]` isn't specified, then this command will use length of the player recording.  
+While `<property>` argument controls which property you want to modify. It can be one of those:
+
+* `x` – position's x coordinate
+* `y` – position's y coordinate
+* `z` – position's z coordinate
+* `yaw` – body's yaw angle
+* `yaw_head` – head's yaw angle
+* `pitch` – head's pitch angle
+
+To make it appear less abstract, here are several examples.
+
+#### Removing vertical head shaking
+
+Let's say you recorded a dialogue scene, and you made a lot of vertical head shaking, and you need to remove that. Let's say you want to remove that only in a small section of the scene, somewhere around `100` and `400` ticks.
+
+Use following command to remove vertical head shaking:
+
+    /record clean dialogue_1 pitch ~ 100 400
+
+`~` allows you to specify a relative value, in this case making the `[value]` argument omitting it. Which in result simply replaces all pitch values from `100` to `400` to original pitch value at frame `100`.
+
+#### Creepy head turn
+
+Let's say you're making a scene where the character's head suddenly turns another direction. Let's say this character's player recording filename is `monster`, this character must turn his head somewhere at around `200` ticks (i.e. ~10 seconds after beginning), and his head's rotation is 180˚.
+
+To make the character suddenly turn his head, you need to use `/record clean` with following arguments:
+
+    /record clean monster yaw_head 0 200
+
+`yaw_head` specifies to change the yaw of the head, while `0` will change the actor's head yaw from 180˚ to 0˚ in all frames from `200` till the end of the of the player recording file.
+
+In this situation you can also use `~180` or `~-180` instead of `0`.
+
+## Prolonging a player recording
+
+If you want to add a pause after and before playback of player recording, use following *sub-command* syntax:
+
+    /record prolong <filename> <post_delay> [pre_delay]
+
+`<post_delay>` adds a pause after player recording finished playing back on an actor, which makes it stay longer before disappearing, while `[pre_delay]` allows to specify a pause before playback starts.
+
+## Teleporting to a given frame
+
+To teleport to given frame in player recording, use following *sub-command* syntax:
+
+    /record tp <filename> <tick>
+
+This will teleport yourself to given tick in player recording by name `<filename>`. `<tick>` argument must be more or equal to `0` and less than player recording's length (use `/record info` to find it out).
 
 ## Side note regarding string arguments 
 
