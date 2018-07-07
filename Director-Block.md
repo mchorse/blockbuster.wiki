@@ -1,6 +1,6 @@
 **Director block** is one of the main features in Blockbuster mod which helps you manage your **actor** cast. Without **director block**, you would have to create really complex redstone contraptions to start playback of your **actors** and keep them synchronized.
 
-That's why our *R&D* department came up with such wonderful invention as **director block** which keep tracks of attached **actors**, *ghost actors*, and has outlets for redstone on such events as **director block** starts or stops playback.
+That's why our *R&D* department came up with such wonderful invention as **director block** which keep tracks of playing actors, and has outlets for redstone on such events as **director block** starts or stops playback.
 
 For more information, see pages about **[actors](./Actors)**, **[commands](./Commands)** and **[items](./Items)**.
 
@@ -8,19 +8,34 @@ For more information, see pages about **[actors](./Actors)**, **[commands](./Com
 
 To manage **director block** cast, you simply right click **director block**. **Director block** GUI will appear with two sections on the sreen:
 
-- Left sidebar – contains a field for adding a *ghost actor*, scrollable **actor** cast and `Reset` button.
-- Right panel – contains editable form of an **actor** replay, if an actor selected from sidebar's **actor** cast.
+- Bottom bar (replay manager) lets you see and manage the cast (selecting, adding, duplicating and removing replays).
+- The rest of the screen (replay editor), contains fields to let you edit a selected replay.
 
-To add an **actor** to **director block**, you can either use *registering item* or use the field under "Director block" title. Simply enter `<filename>` of the **player recording**, press `Enter` key, select newly created *replay* (that's how stored **actors** called in **director block**), and start editing.
+To add a **replay** to **director block**, simply click on the `+` button in the replay manager, and start editing replay's properties. Here is an examination of every element in the replay editor.
 
-Right panel has the same fields as *actor configuration* GUI, but with an expansion of metadata fields like `Name` (`[name_tag]`), `Recording ID` (`<filename>`) and `Can be killed?` (`[invincibility]`). There are also buttons in the top section for several actions:
+### Left side
 
-- `Detach` button is responsible for detaching an attached actor with *registering item*. Basically it will make this *replay* into a *ghost actor* *replay*.
-- `Remove` button will remove this *replay* from **director block**.
-- `Record` button will send you a message in the chat with a clickable a command to start recording a *ghost actor* attached to this **director block**. Keep in mind, though, if you renamed `Recording ID` after clicking `Record` button, you'll have to click it again to generate a new command.
-- `Duplicate` button will duplicate currently selected replay and add it to the end. Very helpful for creating lots of replay entries with similar morphs.
+- `Recording ID` field allows you to edit player recording file which is going to be used for this replay's playback.
+- `Name tag` field allows you to edit a name tag of a spawned *ghost actor*.
+- `Invincible` checkbox allows you to make the actor invulnurable to most types of damage.
+- `Invisible` checkbox allows you to make the actor invisible.
+- `Fake player` checkbox allows you to choose using a fake player instead of a Blockbuster actor.
 
-Other than that, it's the same thing as using **commands**, but more convenient and friendly.
+### Right side
+
+- Gear icon button allows you to toggle the screen between replay editor and director block configuration panel.
+- Director block icon button allows you to toggle visibility of the list of previously accessed director blocks and also remotely select those director block for editing.
+- `Record` button will send you a message in the chat with a clickable command to start recording a **player recording** attached to this **director block**. Keep in mind, though, if you renamed `Recording ID` after clicking `Record` button, you'll have to click it again to generate a new command.
+- `Edit record` button features integration with player recording editor, allowing you to quickly jump to the player recording and edit the actions of this replay. 
+
+### Director block configuration
+
+Besides editing individual replays, you can also edit options of current director block. 
+
+- `Start command` and `Stop command` fields allows you to configure a command which will be executed on playback start or stop. If a field left blank, no command will be executed.
+- `Disable states` checkbox allows you to disable change in director block states which prevents from triggering redstone outlets.
+- `Loops` checkbox allows you to loop the playback of director block.
+- `Hide during playback` checkbox allows you to make director block invisible once the playback of director block starts.
 
 ## Redstone outlets
 
