@@ -136,6 +136,12 @@ This command will change pig's texture back to pig.
     
 **Note**: this **command** requires the knowledge of the Minecraft's engine.
 
+# On head command
+
+"On head" is a simple command which allows you to place currently item held in main slot into the head slot. The syntax of this command is pretty simple:
+
+    /on_head
+
 # Record command
 
 In `1.4.7`, a new **command** was added to Blockbuster. This **command** is responsible providing *sub-commands* for working with **player recording** actions. It can be used for retreiving information about **player recording** or individual actions, searching for actions, and modifying them.
