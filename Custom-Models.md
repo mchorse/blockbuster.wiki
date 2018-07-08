@@ -1,92 +1,61 @@
-**Custom models** are JSON files (which have `json` file extension) from which  3D models are built in the game. These JSON files, **custom models**, are basically describe how the model will look in the game. Custom models can be used by **actors** and players (for morphing).
+**Custom models** are files in JSON format containing model information defined within JSON in a specific format (i.e. not every JSON file is a custom model). They allow you to change appearance of your actors which can come in handy. Besides that, custom models can be used for putting decorations or custom items thanks to [model block](./Model-Block).
 
-**Custom models** are constructed by Blockbuster and then passed to Metamorph (basically making them powered by Metamorph).
+Custom models also support OBJ (and materials) files for loading custom geometry.
 
-## Custom model storage
+## "I don't use custom models, but where do I put my player skins?"
 
-Custom models can be stored in two places on the disk:
+If you're starting to work with Blockbuster mod, first thing you want to do is to setup an actor with a custom player skin, right? You might be confused about where to put your skin. `steve/skins`? `alex/skins` or `fred/skins`?
 
-- In Minecraft's `config` folder. Full path is `config/blockbuster/models`. These are called client models.
-- In world save's `blockbuster/models` folder. These are called server models.
+Well, here is a simple guide for you:
 
-Both of those folders can contain **custom models** and they're should be created automatically after the first launch of Minecraft with Blockbuster mod installed. 
+- If your skin is `64x64` pixels, then...
+    - If your skin has 3 pixel wide arms, put your skin into `alex/skins`.
+    - Else, put your skin into `fred/skins`.
+- If your skin is `64x32` pixels, then put your skins into `steve/skins`.
 
-## Creating a custom model
+## How to create custom models
 
-To create a **custom model**, you can use this [web app](https://mchorse.github.io/mcme/). To add a **custom model** into the game, plese follow these simple steps:
+Custom models can be created with in-game model editor.
 
-- Create or download (basically acquire) a **custom model** in JSON format.
-- Create a folder in one of desired locations above (for single player, you should preferably use Minecraft's `config` folder, for adventure maps, world save `blockbuster/models`) with the name of your **custom model** (choose a name with no spaces, and it must **lowercased**).
-- Put this JSON file into created folder and rename it to `model.json`.
-- If you're in the game, exit the world, and enter this world again.
+## OBJ and materials
 
-For example, if I created a **custom model** named "Racoon," I would:
+The way OBJ works with Blockbuster models is quite simple. OBJ and materials are only getting loaded if the model explicitly supports it. You must enable support for OBJ and material files (`.mtl`) in model editor (in the global options panel, there are two fields `Provides OBJ` and `Provides MTL`). 
 
-- Go to `minecraft/config/blockbuster/models` folder.
-- Created folder named `racoon`.
-- Put my JSON model there and rename it to `model.json`.
+Once the support is enabled, Blockbuster will try loading OBJ and MTL files, based on those options. OBJ and material files must be **exactly** named `model.obj` and `model.mtl` or otherwise it won't work.
 
-Now I'll have a `racoon` model in my game, but wait... what about my `racoon`'s skin?
+Once OBJ data is loaded, Blockbuster will try to substitute existing limbs in the model file with meshes from OBJ. If limb's name, within custom model, matches a name of an object in OBJ, its data is getting used as a limb. 
 
-## Custom model skins
+Unfortunately, OBJ doesn't support an anchor points, so you'll have to specify an anchor point yourself in the model editor.
 
-**Custom models** may also have *skins*. By default, if no skin is specified for an **actor**, it will use default test crash dummy texture mapped to your **custom model**. To add a *skin* for a model, you have to:
+Also, if you're not using materials, then the OBJ objects **will share** the same texture, chosen in the morph menus or the default one, as the custom model.
 
-- Create `skins` folder in your model's folder (for example, `config/blockbuster/models/racoon/skins` or world save's `blockbuster/models/racoon/skins`).
-- Put there your PNG image skins.
+### Autoloading of OBJs files
 
-This process assumes that you already put your **custom model** in the `config` or in the world save. Every skin you put there, will be available for that model only. If you'll have any issues with skin mapping, the problem is in the texture size (you should correct skin's image size to correspond with the **custom model**).
+If you want to have maximum control over a model, you might want to have a `model.json` file, but those must be configured first, which might is longer. That's why there is a solution which allows you to omit `model.json` file for simple OBJ models.
 
-If you add skins if game is already up and running, you may want to execute `/model request` command to update skins (and also custom models). 
+The way this mechanism works is, it's internally creates a model from objects it found in the OBJ file, and then uses it as a regular model. This way you can kind of auto generate the `model.json` file, but also makes it easier to setup an OBJ model.
 
-## OBJ models
+### More about materials
 
-Custom models by themselves aren't cool enough because they're *blocky*? Fear not, in `1.4.9`, OBJ loader was introduced and you can use custom geometry and texture UVs for you custom models!
+Material files support range of properties for materials, however, Blockbuster doesn't care much about all of them due to how Minecraft's rendering system works. It cares about few in particular. For every material, Blockbuster reads only following properties in material's definition:
 
-In order to load a OBJ model, you need learn few things first. 
+- `Kd` – diffuse color of the material, if `map_Kd` isn't specified, then the mesh with this material becomes fully covered by this color.
+- `map_Kd` – tells Blockbuster whether this material uses a texture. 
+- `map_Kd_linear` (**non-standard** property) – tells Blockbuster to make the texture of this material smooth.
 
-1. OBJ models **do not** replace custom models completely, but rather they replace the geometry, UVs and normal data for every corresponding limb names. So basically, you can have both OBJ and custom model cube limbs in the same model.
-2. OBJ models use the same texture from `skins` folder as custom models, so you'll have to include textures fro both OBJ model and default cubed limbs in the **same texture**.
-3. Every limb that has the same name as an object in OBJ model, would be replaced with OBJ data (but only if `providedObj` property of custom model is set to `true` or "Provides OBJ model?" checkbox is checked in model editor).
+#### Material textures
 
-If you got it, we're ready to add OBJ to a custom model. *Video tutorial coming soon*.
+Textures specified in materials are behaving differently from the main texture selected in morph picker. For every material, Blockbuster creates a folder within `skins/` folder where you can place a texture. The texture within a material folder should be called `default.png`. 
 
-### Adding OBJ model to custom model
+For example, if your OBJ has 3 materials named `a`, `b` and `c` which provide textures (`map_Kd` is present in material definition), then that's how the model's file structure should look like this:
 
-So I assume you already have some custom model that will use an OBJ model. First go into integrated model editor. Press the cog icon, check "Provides OBJ model?", press "Done" button, save the model and exit the GUI.
-
-Now we can place the actual `.obj` file. I assume you have some `.obj` model. Copy/drag it to model's folder (where you have your `model.json` file), and rename it to `model.obj`, this file will be used for loading OBJ data.
-
-Once you get back to Minecraft, you will or not be able to see your OBJ model rendered on custom model. In any case, the OBJ loading mechanism is simply **replaces** limbs in the custom model with the same name as in the OBJ file. 
-
-Unfortunately, OBJ files don't provide the median point (i.e. the anchor), so you gotta do it manually. In `1.4.9`, there is a special field introduced in the Pose section. This field specifies the origin of OBJ file. If you input some correct values, you might get the correct anchor. Well, that's it.
-
-## Default custom models
-
-By default, Blockbuster comes with three default **custom models**, `steve`, `alex` and `fred`. `steve` model looks exactly like Steve (no overlays, 64x32 skins), `alex` is Alex's model (3px wide arms, overlay layer, 64x64 skins) and `fred` is like `steve` but 64x64 (4px wide arms, overlay layer, 64x64 skins).
-
-By default, it would probably will be sufficient to use these two models for the most cases. 
-
-To add a skin for those two models you just follow steps from above, except acquiring and putting a **custom model** into the model folder, and using `steve`, `alex` or `fred` for model's folder name. Path examples:
-
-- `config/blockbuster/models/steve/skins`
-- World save's `blockbuster/models/steve/skins`
-- `config/blockbuster/models/alex/skins`
-- World save's `blockbuster/models/alex/skins`
-- `config/blockbuster/models/fred/skins`
-- World save's `blockbuster/models/fred/skins`
-
-Default models can be **overriden** (since `1.4.9`). Simple place your own `model.json` file into any of default models (`steve`, `alex` or `fred`) and refresh models.
-
-### Which default model to use?
-
-It might seem confusing to choose a right model for a player skin from 3 models, but let me try to explain you which model to use (and where to put a skin):
-
-* If you have 64x32 skin, you use `steve` and put the skin into `models/steve/skins`
-* If you have 64x64 skin:
-    * and you want your actor to have 3-pixel wide arms, you use `alex` and put the skin into `models/alex/skins`
-    * and you want your actor to have 4-pixel wide arms, you use `fred` and put the skin into `models/fred/skins`
-
-## Aftermath
-
-For more information, see page about [actors](./Actors).
+    model.json
+    model.obj
+    model.mtl
+    skins/
+    |-- a/
+        |-- default.png
+        b/
+        |-- default.png
+        c/
+        |-- default.png
