@@ -100,7 +100,7 @@ If the model was successfully exported, it will leave a message with the link to
 - Not a living mob type.
 - IO error (not enough space, no permission to save file to the disk, etc.).
 
-**Note**: this command isn't perfect and only suitable for exporting the general shape of the in-game model of simple mobs. You will likely want to edit the model in tge integrated model editor to achieve the desired result for your model.
+**Note**: this command isn't perfect and only suitable for exporting the general shape of the in-game model of simple mobs. You will likely want to edit the model in the integrated model editor to achieve the desired result for your model.
 
 ## Clearing the texture cache
 
