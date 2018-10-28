@@ -6,6 +6,8 @@ From `README.md`.
 
 This Wiki is written for Blockbuster `1.5`. Blockbuster mod is currently available for Minecraft `1.10.2`, `1.11.2` and `1.12.2`, and it also depends on [Metamorph](https://minecraft.curseforge.com/projects/metamorph) mod. Blockbuster also provides **optional** integration with [Aperture](https://minecraft.curseforge.com/projects/aperture) mod (camera mod). All you need to know about Blockbuster mod is described in this Wiki. If something is missing, let me know.
 
+[Chinese Version/中文版本](https://github.com/ycwei982/blockbuster/wiki).
+
 ### Content table
 
 This table is ordered by complexity (`basic` -> `advanced`).
