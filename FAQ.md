@@ -6,13 +6,13 @@
 
 ## Is there a way to fix structure morphs being transparent with shaders? 
 
-Unfortunately, no.
+Unfortunately, there is no way to fix it. 
 
 ## My screen is shaking when MorePlayerModels (MPM) mod is installed. How to fix it?
 
 The problem is mod incompatibility between Metamorph and MPM mods. You can fix it by watching and following [this video](https://www.youtube.com/watch?v=G18UNo6BKPA).
 
-## My model's look weird, it looks stretched... How to fix it?
+## My model looks weird, its texture looks stretched... How to fix it?
 
 Well, there are two possible scenarios:
 
@@ -35,3 +35,5 @@ The fix for this is to change the model. Either reconfigure the morph from scrat
 If that's an issue that arises only with BSL based shader packs, then the solution is to disable an option `Visual > Resource Pack Support` in BSL's/Complementary's Shaders Options:
 
 ![Shader config](https://i.imgur.com/xTsuG9l.png)
+
+If that didn't help. Try also disabling `Visual > Normals & POM Config > Parallax Occlusion Mapping`.
