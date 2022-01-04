@@ -1,22 +1,22 @@
-### What is the difference between `blockbuster.steve` and `blockbuster.fred` morphs?
+## What is the difference between `blockbuster.steve` and `blockbuster.fred` morphs?
 
 `blockbuster.steve` model morph uses `64x32` (pre-1.8) skin format, while `blockbuster.fred` model morph uses `64x64` (1.8+ with skin overlays) skin format. In addition, `blockbuster.alex` is basically like `blockbuster.fred` but with 3 pixel wide arms. 
 
 [This section of commands](./Commands#model-convert-stevefred-skin) page could be useful if you want to convert your Minecraft skin between these two formats (steve and fred).
 
-### Is there a way to fix structure morphs being transparent with shaders? 
+## Is there a way to fix structure morphs being transparent with shaders? 
 
 Unfortunately, no.
 
-### My screen is shaking when MorePlayerModels (MPM) mod is installed. How to fix it?
+## My screen is shaking when MorePlayerModels (MPM) mod is installed. How to fix it?
 
 The problem is mod incompatibility between Metamorph and MPM mods. You can fix it by watching and following [this video](https://www.youtube.com/watch?v=G18UNo6BKPA).
 
-### My model's look weird, it looks stretched... How to fix it?
+## My model's look weird, it looks stretched... How to fix it?
 
 Well, there are two possible scenarios:
 
-#### You used the wrong model morph for a skin
+### You used the wrong model morph for a skin
 
 Depending on the way your model looks like, let's take a look at this exhibit:
 
@@ -30,7 +30,7 @@ The fix for this is to change the model. Either reconfigure the morph from scrat
 
 ![Pick model](https://i.imgur.com/lOSuRGf.png)
 
-#### BSL/Complementary shaders bug
+### BSL/Complementary shaders bug
 
 If that's an issue that arises only with BSL based shader packs, then the solution is to disable an option `Visual > Resource Pack Support` in BSL's/Complementary's Shaders Options:
 
