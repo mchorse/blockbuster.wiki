@@ -22,9 +22,9 @@ Depending on the way your model looks like, let's take a look at this exhibit:
 
 ![Skins](https://i.imgur.com/4HDiOsr.png)
 
-A. **INCORRECT**: `64x64` skin was used with `blockbuster.steve` (which supports only `64x32` skins)
-B. **CORRECT**: `64x64` skin was used with `blockbuster.fred`
-C. **INCORRECT**: `64x32` skin was used with `blockbuster.fred` or `blockbuster.alex` (which support only `64x64` skins)
+- A. **INCORRECT**: `64x64` skin was used with `blockbuster.steve` (which supports only `64x32` skins)
+- B. **CORRECT**: `64x64` skin was used with `blockbuster.fred`
+- C. **INCORRECT**: `64x32` skin was used with `blockbuster.fred` or `blockbuster.alex` (which support only `64x64` skins)
 
 The fix for this is to change the model. Either reconfigure the morph from scratch, and give the correct skin, or edit the morph, and just pick another model like shown here:
 
