@@ -26,7 +26,34 @@ If you need to import Blockbench models, you can either export them as OBJs (fol
 
 ## OBJ models
 
-...
+OBJ is a widespread 3D format for static models, i.e. **doesn't contain any animation data**, and therefore can't be animated by itself. There are multiple videos that show how to import OBJ models into Blockbuster mod, like these:
+
+- [Importing static OBJ models](https://www.youtube.com/watch?v=XAo8k92nj1A) (most recent livestream)
+- [Importing biped OBJ models](https://www.youtube.com/watch?v=NNvOdmWsd8I) (2020, with basic animations)
+- [Importing static OBJ models](https://www.youtube.com/watch?v=myQiuJTQUFI) (2019, still works to an extent)
+
+However, due to complexity of models that are usually uploaded on the internet, if you have no experience in loading OBJ models into Blockbuster mod, you'll encounter some issues at one point, therefore read a little guide/check list below.
+
+### Texture(s)
+
+OBJ models can come with one or multiple textures. Sometimes they can come not only with textures, but also with material file, which can provide solid color materials, which might remove necessity for textures.
+
+#### One texture, no materials
+
+If you have only one texture and no materials (i.e. solid colors that aren't part of the texture), when setting up a model, you need to remove `.mtl` from model's folder, if such was generated. After that, you need to reload models (for example by executing `/model reload` command) and the texture should appear just fine. If it didn't, it's possible that the model was just shipped this way, nothing you can do about it.
+
+#### Multiple textures
+
+If there were multiple *diffuse*\* textures, if you loaded the OBJ model and it appears like purple and black, you need to setup materials. This [excerpt of Blockbench OBJ](https://www.youtube.com/watch?v=QdN4C3XFRDI&t=125s) video shows how to do it, but here is also a text version.
+
+Step 1. Open the `.mtl` file.  
+Step 2. Look for .  
+
+\* - sometimes model come with different variants of the same textures, like weirdly colorful one, which is usually normal map; black and white, which could be roughness map; RGB looking, which could be specular, etc.
+
+#### The model includes node based materials
+
+If by any chance you downloaded a model that is in a 3D software model format like `.blend`, `.libc4d`, or 3D Max or Maya formats, in some cases all, or some, textures are actually not textures but they can be procedurally generated. In such case, you'll need to somehow bake the texture (which is most likely difficult, and you'll need to do your own research to find out how it's done).
 
 ## MagicaVoxel models
 
