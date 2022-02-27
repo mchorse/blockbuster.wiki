@@ -68,7 +68,7 @@ If there were multiple *diffuse*\* textures, if you loaded the OBJ model and it 
 Step 1. Open the `.mtl` file.  
 Step 2. Look for lines that start with `newmtl ...` where `...` is the name of material.  
 Step 3. After `newmtl ...` line, look for `map_Kd ...` line, but it must be before next `newmtl ...`.  
-Step 4. For every `map_Kd ...` line, move the texture by the name of the image specified there to model's `skins/MATERIAL_NAME/` folder, and rename the texture to `default.png` (**exactly** `default.png`).  
+Step 4. For every `map_Kd ...` line, move the texture by the name of the image specified there to model's `skins/MATERIAL_NAME/` folder, and rename the texture to `default.png` (**exactly** `default.png`). If the material should have a texture, BUT there is no `map_Kd`, then add a new line under `newmtl ...` that just has `map_Kd texture.png` or something like that.  
 Step 5. Once you moved all textures, go back to Minecraft, and execute `/model clear` command in the chat.
 
 Once all of these steps were done, the textures should appear correctly. If they are not, then most likely you did something wrong, check that you correctly placed textures for every material, and renamed the texture to `default.png`.
