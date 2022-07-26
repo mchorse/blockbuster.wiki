@@ -44,6 +44,7 @@ For example, `dimensions: "Size (%spx, %spx)"` means that at runtime the message
 The script `build.gradle` has a task to compare the `.lang` files under `src/main/ressources/assets/blockbuster/lang/`. You may want to build the language files first using the command `gradlew buildLangFiles`. Then you can compare the language files with the command `gradlew compareLangFiles`. This command will output all the missing or additional keys in the respective lang files, compared to `en_US.lang`.
 
 **How to read the output:**
+
 Example: 
 ```
 Language file zh_TW.lang misses following keys:
