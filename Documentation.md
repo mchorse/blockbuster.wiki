@@ -5,7 +5,7 @@ The documentation of the most important parts of the Blockbuster Mod code.
 
 ## Language files
 
-You should edit the translations in the respective language folder under the `help` directory, for example, `help/ru_RU/gui.yml` is for Russian GUI language strings. You should not edit the `.lang` files under `src/main/ressources/assets/blockbuster/lang`, because they will be overridden when building the mod.
+You should edit the translations in the respective language folder under the `help/` directory, for example, `help/ru_RU/gui.yml` is for Russian GUI language strings. You should not edit the `.lang` files under `src/main/ressources/assets/blockbuster/lang/`, because they will be overridden when building the mod.
 <br><br>
 
 ### Nesting of language keys
@@ -37,3 +37,18 @@ Minecraft's formatting `§c`, which would format the text red, needs to be `{c}`
 The character sequence `%s` denotes that there will be a String argument dynamically placed at runtime.
 
 For example, `dimensions: "Size (%spx, %spx)"` means that at runtime the message can be `Size (12px, 33px)` or `Size (2px, 55px)`, where the `%s` can take any String value. For the specific java implementation, checkout [www.baeldung.com/string/format](https://www.baeldung.com/string/format). When translating, take this into account, for example, you should not remove these and you should watch out for the sentence order with these arguments.
+<br><br>
+
+### Comparing the language files
+
+The script `build.gradle` has a task to compare the `.lang` files under `src/main/ressources/assets/blockbuster/lang/`. You may want to build the language files first using the command `gradlew buildLangFiles`. Then you can compare the language files with the command `gradlew compareLangFiles`. This command will output all the missing or additional keys in the respective lang files, compared to `en_US.lang`.
+
+**How to read the output:**
+Example: 
+```
+Language file zh_TW.lang misses following keys:
+- blockbuster.gui.image.remove_parent_space_effects
+- item.blockbuster.model.name
+```
+
+The file `help/zh_TW/gui.yml` misses the key `image.remove_parent_space_effects`. Tip: things like `item.blockbuster.model.name` are probably located in the respective `vanilla.yml` file. If you are not sure, search for the key in the yaml files under `help/en_US/`, as these files are complete.
