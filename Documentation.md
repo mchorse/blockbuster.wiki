@@ -36,4 +36,4 @@ Minecraft's formatting `§c`, which would format the text red, needs to be `{c}`
 
 The character sequence `%s` denotes that there will be a String argument dynamically placed at runtime.
 
-For example, `dimensions: "Size (%spx, %spx)"` means that at runtime the message can be `dimensions: "Size (12px, 33px)"` or `dimensions: "Size (2px, 55px)"`, where the `%s` can take any String value. For the specific java implementation, checkout [www.baeldung.com/string/format](https://www.baeldung.com/string/format). When translating, take this into account, for example, you should not remove these and you should watch out for the sentence order with these arguments.
+For example, `dimensions: "Size (%spx, %spx)"` means that at runtime the message can be `Size (12px, 33px)` or `Size (2px, 55px)`, where the `%s` can take any String value. For the specific java implementation, checkout [www.baeldung.com/string/format](https://www.baeldung.com/string/format). When translating, take this into account, for example, you should not remove these and you should watch out for the sentence order with these arguments.
