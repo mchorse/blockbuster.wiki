@@ -19,9 +19,11 @@ All sub-components include the following information:
     // specifies the offset from the emitter to emit the particles
     "offset": [<float/molang>, <float/molang>, <float/molang>] <default:[0, 0, 0]>
 
+    // blockbuster feature
     // whether to rotate the direction vector according to the emitter rotation
     "local_direction": <bool> <default:false>
 
+    // blockbuster feature
     // whether the emitter should rotate and scale the shape, which also includes offset
     "local_shape": <bool> <default:false>
 
@@ -40,10 +42,12 @@ All sub-components include the following information:
 "minecraft:emitter_shape_point": {
     // specifies the offset from the emitter to emit the particles
     "offset": [<float/molang>, <float/molang>, <float/molang>] <default:[0, 0, 0]>
-
+    
+    // blockbuster feature
     // whether to rotate the direction vector according to the emitter rotation
     "local_direction": <bool> <default:false>
 
+    // blockbuster feature
     // whether the emitter should rotate and scale the shape, which also includes offset
     "local_shape": <bool> <default:false>
 
@@ -59,9 +63,11 @@ All sub-components include the following information:
     // specifies the offset from the emitter to emit the particles
     "offset": [<float/molang>, <float/molang>, <float/molang>] <default:[0, 0, 0]>
 
+    // blockbuster feature
     // whether to rotate the direction vector according to the emitter rotation
     "local_direction": <bool> <default:false>
 
+    // blockbuster feature
     // whether the emitter should rotate and scale the shape, which also includes offset
     "local_shape": <bool> <default:false>
 
